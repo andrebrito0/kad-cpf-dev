@@ -5,8 +5,8 @@ type: software
 version: 1.0.0
 # date-released: to be filled in at release
 authors:
-  - family-names: Brito
-    given-names: "André M."
+  - family-names: "M. Brito"
+    given-names: André
     email: anm.brito@campus.fct.unl.pt
     affiliation: "NOVA School of Science and Technology (NOVA FCT) and NOVA Math, Lisbon, Portugal; National Institute of Health Dr. Ricardo Jorge, Lisbon, Portugal"
   - family-names: Kirk
@@ -26,8 +26,8 @@ preferred-citation:
   type: article
   title: "A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"
   authors:
-    - family-names: Brito
-      given-names: "André M."
+    - family-names: "M. Brito"
+      given-names: "André"
     - family-names: Kirk
       given-names: Nathan
     - family-names: Patrício
