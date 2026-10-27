@@ -116,7 +116,7 @@ The 50 datasets are from the UCR archive (2018 release; Dau et al. 2019, doi:10.
 
 ## 7. How to cite
 
-See `CITATION.cff`. Paper: Brito, A. M., Kirk, N., Patrício, P., Bispo, R., *A Convolutional Framework for Outlier-Resistant Time Series Distance Measures*, Data Mining and Knowledge Discovery (preprint; DOI to be added).
+See `CITATION.cff`. Paper: M. Brito, A., Kirk, N., Patrício, P., Bispo, R., *A Convolutional Framework for Outlier-Resistant Time Series Distance Measures*, Data Mining and Knowledge Discovery (preprint; DOI to be added).
 Please also cite the UCR archive paper above.
 
 ## 8. Licence
