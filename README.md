@@ -1,4 +1,4 @@
-# kad-cpf
+# Kernel Attraction Distance - An instantiation of the Convolutional Proximity Framework (CPF)
 
 Code, results and paper outputs for **"A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"**
 (Brito, Kirk, Patrício, Bispo), and the Kernel Attraction Distance (KAD) as a usable distance.
