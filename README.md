@@ -114,14 +114,7 @@ their compact per-dataset summaries, the paper outputs), `data/` (dataset list a
 
 The 50 datasets are from the UCR archive (2018 release; Dau et al. 2019, doi:10.1109/JAS.2019.1911747). They are **not** included; `data/README.md` has the source, the licence note and the downloader.
 
-## 7. Archived outputs (Zenodo)
-
-**Placeholder: DOI to be added (`10.5281/zenodo.XXXXXXX`).** The record will hold the per-pair and per-triplet outputs of the scenarios, which are too large for git
-(about 160 MB for the z-normalised run and 160 MB for the raw run: `u1_*`, `u2_*`, `u3_*`, `battery_*` and `meta_*` files per dataset, as written by `experiments/scenarios/run_all.py`).
-They are only needed to rebuild `results/scenarios_*/compact/` with `python -m paper.export_compact`; everything the paper uses is already in `results/`.
-Until the record exists, `python reproduce.py scenarios` regenerates them (about 4 minutes).
-
-## 8. How to cite
+## 7. How to cite
 
 See `CITATION.cff`. Paper: Brito, A. M., Kirk, N., Patrício, P., Bispo, R., *A Convolutional Framework for Outlier-Resistant Time Series Distance Measures*, Data Mining and Knowledge Discovery (preprint; DOI to be added).
 Please also cite the UCR archive paper above.
