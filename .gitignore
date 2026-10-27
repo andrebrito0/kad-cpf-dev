@@ -1,0 +1,11 @@
+data/UCRArchive_2018/
+__pycache__/
+.DS_Store
+*.pyc
+.ipynb_checkpoints/
+.Rproj.user/
+.RData
+.Rhistory
+.venv/
+results/*_tmp/
+results/rerun/

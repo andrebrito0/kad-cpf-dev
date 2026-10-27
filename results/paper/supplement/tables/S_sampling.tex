@@ -1,0 +1,20 @@
+\begin{table}[!ht]
+\centering
+\caption{Pairs and triplets drawn from the test split against draws from the pooled training and test splits (z-normalised, $13$ measures, $50$ datasets). Spearman: correlation between the orderings of the $13$ measures by median value under the two samplings. The paired Wilcoxon test compares, for each measure, the per-dataset values under the two samplings, with Holm's correction over the $13$ measures.}\label{tab:S-sampling}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Spearman & Measures with $p_{\mathrm{Holm}}<0.05$ & Smallest $p_{\mathrm{Holm}}$ \\
+\midrule
+Single outlier: slope & 1.00 & 2.0 & 0.002 \\
+Single outlier: relative inflation, $M=16$ & 0.99 & 2.0 & 0.002 \\
+Multiple outliers: inflation 5\% & 0.99 & 1.0 & 0.006 \\
+Multiple outliers: inflation 10\% & 1.00 & 1.0 & 0.014 \\
+Multiple outliers: inflation 20\% & 0.99 & 1.0 & 0.027 \\
+NN preservation: preservation 5\% & 0.98 & 0.0 & 0.199 \\
+NN preservation: preservation 10\% & 1.00 & 0.0 & 0.062 \\
+NN preservation: preservation 20\% & 0.85 & 0.0 & 1.000 \\
+NN preservation: AUC & 0.99 & 1.0 & 0.020 \\
+\bottomrule
+\end{tabular}
+\end{table}

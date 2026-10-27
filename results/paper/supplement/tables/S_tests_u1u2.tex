@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\caption{Single-outlier growth (slope and relative inflation at $M=16$) and multiple point outliers (relative inflation) on $50$ UCR datasets (z-normalised, test split): \texttt{KAD$_1$} ($L=7$) against each other measure. Each cell is $a$--$b$--$c$ ($p$): datasets on which \texttt{KAD$_1$} ($L=7$) is better, equal, worse, and the Holm-adjusted $p$-value of a two-sided Wilcoxon signed-rank test over the $12$ rows of the column.}\label{tab:S-tests-u1u2}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{Single outlier} & \multicolumn{3}{c}{Multiple outliers} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Measure & Slope & $M=16$ & $\varepsilon=5\%$ & $\varepsilon=10\%$ & $\varepsilon=20\%$ \\
+\midrule
+\texttt{KAD$_2$} ($L{=}7$) & 21--0--29 (0.65) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{KAD$_1$} (tuned) & 24--9--17 (0.002) & 25--9--16 (0.011) & 24--9--17 (0.071) & 24--9--17 (0.087) & 24--9--17 (0.10) \\
+\texttt{KAD$_2$} (tuned) & 27--0--23 (0.65) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+Manhattan ($L_1$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{ED} & 46--0--4 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{DTW} & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{cDTW} & 49--0--1 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{MSM} & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{TWE} & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{ERP} & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{LCSS} & 0--0--50 ($<0.001$) & 1--0--49 ($<0.001$) & 9--0--41 (0.007) & 9--0--41 (0.007) & 9--0--41 (0.003) \\
+\texttt{EDR} & 0--0--50 ($<0.001$) & 0--0--50 ($<0.001$) & 10--0--40 (0.012) & 10--0--40 (0.012) & 10--0--40 (0.003) \\
+\bottomrule
+\end{tabular}
+\end{table}

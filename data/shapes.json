@@ -1,0 +1,674 @@
+{
+  "ItalyPowerDemand": {
+    "skip": false,
+    "n_train": 67,
+    "n_test": 1029,
+    "length": 24
+  },
+  "ECG200": {
+    "skip": false,
+    "n_train": 100,
+    "n_test": 100,
+    "length": 96
+  },
+  "Coffee": {
+    "skip": false,
+    "n_train": 28,
+    "n_test": 28,
+    "length": 286
+  },
+  "ACSF1": {
+    "skip": false,
+    "n_train": 100,
+    "n_test": 100,
+    "length": 1460
+  },
+  "Adiac": {
+    "skip": false,
+    "n_train": 390,
+    "n_test": 391,
+    "length": 176
+  },
+  "ArrowHead": {
+    "skip": false,
+    "n_train": 36,
+    "n_test": 175,
+    "length": 251
+  },
+  "Beef": {
+    "skip": false,
+    "n_train": 30,
+    "n_test": 30,
+    "length": 470
+  },
+  "BeetleFly": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 20,
+    "length": 512
+  },
+  "BirdChicken": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 20,
+    "length": 512
+  },
+  "BME": {
+    "skip": false,
+    "n_train": 30,
+    "n_test": 150,
+    "length": 128
+  },
+  "Car": {
+    "skip": false,
+    "n_train": 60,
+    "n_test": 60,
+    "length": 577
+  },
+  "CBF": {
+    "skip": false,
+    "n_train": 30,
+    "n_test": 900,
+    "length": 128
+  },
+  "Chinatown": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 343,
+    "length": 24
+  },
+  "ChlorineConcentration": {
+    "skip": false,
+    "n_train": 467,
+    "n_test": 3840,
+    "length": 166
+  },
+  "CinCECGTorso": {
+    "skip": false,
+    "n_train": 40,
+    "n_test": 1380,
+    "length": 1639
+  },
+  "Computers": {
+    "skip": false,
+    "n_train": 250,
+    "n_test": 250,
+    "length": 720
+  },
+  "CricketX": {
+    "skip": false,
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300
+  },
+  "CricketY": {
+    "skip": false,
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300
+  },
+  "CricketZ": {
+    "skip": false,
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300
+  },
+  "Crop": {
+    "skip": false,
+    "n_train": 7200,
+    "n_test": 16800,
+    "length": 46
+  },
+  "DiatomSizeReduction": {
+    "skip": false,
+    "n_train": 16,
+    "n_test": 306,
+    "length": 345
+  },
+  "DistalPhalanxOutlineCorrect": {
+    "skip": false,
+    "n_train": 600,
+    "n_test": 276,
+    "length": 80
+  },
+  "DistalPhalanxOutlineAgeGroup": {
+    "skip": false,
+    "n_train": 400,
+    "n_test": 139,
+    "length": 80
+  },
+  "DistalPhalanxTW": {
+    "skip": false,
+    "n_train": 400,
+    "n_test": 139,
+    "length": 80
+  },
+  "Earthquakes": {
+    "skip": false,
+    "n_train": 322,
+    "n_test": 139,
+    "length": 512
+  },
+  "ECG5000": {
+    "skip": false,
+    "n_train": 500,
+    "n_test": 4500,
+    "length": 140
+  },
+  "ECGFiveDays": {
+    "skip": false,
+    "n_train": 23,
+    "n_test": 861,
+    "length": 136
+  },
+  "ElectricDevices": {
+    "skip": false,
+    "n_train": 8926,
+    "n_test": 7711,
+    "length": 96
+  },
+  "EOGHorizontalSignal": {
+    "skip": false,
+    "n_train": 362,
+    "n_test": 362,
+    "length": 1250
+  },
+  "EOGVerticalSignal": {
+    "skip": false,
+    "n_train": 362,
+    "n_test": 362,
+    "length": 1250
+  },
+  "EthanolLevel": {
+    "skip": false,
+    "n_train": 504,
+    "n_test": 500,
+    "length": 1751
+  },
+  "FaceAll": {
+    "skip": false,
+    "n_train": 560,
+    "n_test": 1690,
+    "length": 131
+  },
+  "FaceFour": {
+    "skip": false,
+    "n_train": 24,
+    "n_test": 88,
+    "length": 350
+  },
+  "FacesUCR": {
+    "skip": false,
+    "n_train": 200,
+    "n_test": 2050,
+    "length": 131
+  },
+  "FiftyWords": {
+    "skip": false,
+    "n_train": 450,
+    "n_test": 455,
+    "length": 270
+  },
+  "Fish": {
+    "skip": false,
+    "n_train": 175,
+    "n_test": 175,
+    "length": 463
+  },
+  "FordA": {
+    "skip": false,
+    "n_train": 3601,
+    "n_test": 1320,
+    "length": 500
+  },
+  "FordB": {
+    "skip": false,
+    "n_train": 3636,
+    "n_test": 810,
+    "length": 500
+  },
+  "FreezerRegularTrain": {
+    "skip": false,
+    "n_train": 150,
+    "n_test": 2850,
+    "length": 301
+  },
+  "FreezerSmallTrain": {
+    "skip": false,
+    "n_train": 28,
+    "n_test": 2850,
+    "length": 301
+  },
+  "GunPoint": {
+    "skip": false,
+    "n_train": 50,
+    "n_test": 150,
+    "length": 150
+  },
+  "GunPointAgeSpan": {
+    "skip": false,
+    "n_train": 135,
+    "n_test": 316,
+    "length": 150
+  },
+  "GunPointMaleVersusFemale": {
+    "skip": false,
+    "n_train": 135,
+    "n_test": 316,
+    "length": 150
+  },
+  "GunPointOldVersusYoung": {
+    "skip": false,
+    "n_train": 136,
+    "n_test": 315,
+    "length": 150
+  },
+  "Ham": {
+    "skip": false,
+    "n_train": 109,
+    "n_test": 105,
+    "length": 431
+  },
+  "HandOutlines": {
+    "skip": false,
+    "n_train": 1000,
+    "n_test": 370,
+    "length": 2709
+  },
+  "Haptics": {
+    "skip": false,
+    "n_train": 155,
+    "n_test": 308,
+    "length": 1092
+  },
+  "Herring": {
+    "skip": false,
+    "n_train": 64,
+    "n_test": 64,
+    "length": 512
+  },
+  "HouseTwenty": {
+    "skip": false,
+    "n_train": 40,
+    "n_test": 119,
+    "length": 2000
+  },
+  "InlineSkate": {
+    "skip": false,
+    "n_train": 100,
+    "n_test": 550,
+    "length": 1882
+  },
+  "InsectEPGRegularTrain": {
+    "skip": false,
+    "n_train": 62,
+    "n_test": 249,
+    "length": 601
+  },
+  "InsectEPGSmallTrain": {
+    "skip": false,
+    "n_train": 17,
+    "n_test": 249,
+    "length": 601
+  },
+  "InsectWingbeatSound": {
+    "skip": false,
+    "n_train": 220,
+    "n_test": 1980,
+    "length": 256
+  },
+  "LargeKitchenAppliances": {
+    "skip": false,
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720
+  },
+  "Lightning2": {
+    "skip": false,
+    "n_train": 60,
+    "n_test": 61,
+    "length": 637
+  },
+  "Lightning7": {
+    "skip": false,
+    "n_train": 70,
+    "n_test": 73,
+    "length": 319
+  },
+  "Mallat": {
+    "skip": false,
+    "n_train": 55,
+    "n_test": 2345,
+    "length": 1024
+  },
+  "Meat": {
+    "skip": false,
+    "n_train": 60,
+    "n_test": 60,
+    "length": 448
+  },
+  "MedicalImages": {
+    "skip": false,
+    "n_train": 381,
+    "n_test": 760,
+    "length": 99
+  },
+  "MiddlePhalanxOutlineCorrect": {
+    "skip": false,
+    "n_train": 600,
+    "n_test": 291,
+    "length": 80
+  },
+  "MiddlePhalanxOutlineAgeGroup": {
+    "skip": false,
+    "n_train": 400,
+    "n_test": 154,
+    "length": 80
+  },
+  "MiddlePhalanxTW": {
+    "skip": false,
+    "n_train": 399,
+    "n_test": 154,
+    "length": 80
+  },
+  "MixedShapesRegularTrain": {
+    "skip": false,
+    "n_train": 500,
+    "n_test": 2425,
+    "length": 1024
+  },
+  "MixedShapesSmallTrain": {
+    "skip": false,
+    "n_train": 100,
+    "n_test": 2425,
+    "length": 1024
+  },
+  "MoteStrain": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 1252,
+    "length": 84
+  },
+  "NonInvasiveFetalECGThorax1": {
+    "skip": false,
+    "n_train": 1800,
+    "n_test": 1965,
+    "length": 750
+  },
+  "NonInvasiveFetalECGThorax2": {
+    "skip": false,
+    "n_train": 1800,
+    "n_test": 1965,
+    "length": 750
+  },
+  "OliveOil": {
+    "skip": false,
+    "n_train": 30,
+    "n_test": 30,
+    "length": 570
+  },
+  "OSULeaf": {
+    "skip": false,
+    "n_train": 200,
+    "n_test": 242,
+    "length": 427
+  },
+  "PhalangesOutlinesCorrect": {
+    "skip": false,
+    "n_train": 1800,
+    "n_test": 858,
+    "length": 80
+  },
+  "Phoneme": {
+    "skip": false,
+    "n_train": 214,
+    "n_test": 1896,
+    "length": 1024
+  },
+  "PigAirwayPressure": {
+    "skip": false,
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000
+  },
+  "PigArtPressure": {
+    "skip": false,
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000
+  },
+  "PigCVP": {
+    "skip": false,
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000
+  },
+  "Plane": {
+    "skip": false,
+    "n_train": 105,
+    "n_test": 105,
+    "length": 144
+  },
+  "PowerCons": {
+    "skip": false,
+    "n_train": 180,
+    "n_test": 180,
+    "length": 144
+  },
+  "ProximalPhalanxOutlineCorrect": {
+    "skip": false,
+    "n_train": 600,
+    "n_test": 291,
+    "length": 80
+  },
+  "ProximalPhalanxOutlineAgeGroup": {
+    "skip": false,
+    "n_train": 400,
+    "n_test": 205,
+    "length": 80
+  },
+  "ProximalPhalanxTW": {
+    "skip": false,
+    "n_train": 400,
+    "n_test": 205,
+    "length": 80
+  },
+  "RefrigerationDevices": {
+    "skip": false,
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720
+  },
+  "Rock": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 50,
+    "length": 2844
+  },
+  "ScreenType": {
+    "skip": false,
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720
+  },
+  "SemgHandGenderCh2": {
+    "skip": false,
+    "n_train": 300,
+    "n_test": 600,
+    "length": 1500
+  },
+  "SemgHandMovementCh2": {
+    "skip": false,
+    "n_train": 450,
+    "n_test": 450,
+    "length": 1500
+  },
+  "SemgHandSubjectCh2": {
+    "skip": false,
+    "n_train": 450,
+    "n_test": 450,
+    "length": 1500
+  },
+  "ShapeletSim": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 180,
+    "length": 500
+  },
+  "ShapesAll": {
+    "skip": false,
+    "n_train": 600,
+    "n_test": 600,
+    "length": 512
+  },
+  "SmallKitchenAppliances": {
+    "skip": false,
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720
+  },
+  "SmoothSubspace": {
+    "skip": false,
+    "n_train": 150,
+    "n_test": 150,
+    "length": 15
+  },
+  "SonyAIBORobotSurface1": {
+    "skip": false,
+    "n_train": 20,
+    "n_test": 601,
+    "length": 70
+  },
+  "SonyAIBORobotSurface2": {
+    "skip": false,
+    "n_train": 27,
+    "n_test": 953,
+    "length": 65
+  },
+  "StarLightCurves": {
+    "skip": false,
+    "n_train": 1000,
+    "n_test": 8236,
+    "length": 1024
+  },
+  "Strawberry": {
+    "skip": false,
+    "n_train": 613,
+    "n_test": 370,
+    "length": 235
+  },
+  "SwedishLeaf": {
+    "skip": false,
+    "n_train": 500,
+    "n_test": 625,
+    "length": 128
+  },
+  "Symbols": {
+    "skip": false,
+    "n_train": 25,
+    "n_test": 995,
+    "length": 398
+  },
+  "SyntheticControl": {
+    "skip": false,
+    "n_train": 300,
+    "n_test": 300,
+    "length": 60
+  },
+  "ToeSegmentation1": {
+    "skip": false,
+    "n_train": 40,
+    "n_test": 228,
+    "length": 277
+  },
+  "ToeSegmentation2": {
+    "skip": false,
+    "n_train": 36,
+    "n_test": 130,
+    "length": 343
+  },
+  "Trace": {
+    "skip": false,
+    "n_train": 100,
+    "n_test": 100,
+    "length": 275
+  },
+  "TwoLeadECG": {
+    "skip": false,
+    "n_train": 23,
+    "n_test": 1139,
+    "length": 82
+  },
+  "TwoPatterns": {
+    "skip": false,
+    "n_train": 1000,
+    "n_test": 4000,
+    "length": 128
+  },
+  "UMD": {
+    "skip": false,
+    "n_train": 36,
+    "n_test": 144,
+    "length": 150
+  },
+  "UWaveGestureLibraryAll": {
+    "skip": false,
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 945
+  },
+  "UWaveGestureLibraryX": {
+    "skip": false,
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315
+  },
+  "UWaveGestureLibraryY": {
+    "skip": false,
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315
+  },
+  "UWaveGestureLibraryZ": {
+    "skip": false,
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315
+  },
+  "Wafer": {
+    "skip": false,
+    "n_train": 1000,
+    "n_test": 6164,
+    "length": 152
+  },
+  "Wine": {
+    "skip": false,
+    "n_train": 57,
+    "n_test": 54,
+    "length": 234
+  },
+  "WordSynonyms": {
+    "skip": false,
+    "n_train": 267,
+    "n_test": 638,
+    "length": 270
+  },
+  "Worms": {
+    "skip": false,
+    "n_train": 181,
+    "n_test": 77,
+    "length": 900
+  },
+  "WormsTwoClass": {
+    "skip": false,
+    "n_train": 181,
+    "n_test": 77,
+    "length": 900
+  },
+  "Yoga": {
+    "skip": false,
+    "n_train": 300,
+    "n_test": 3000,
+    "length": 426
+  }
+}

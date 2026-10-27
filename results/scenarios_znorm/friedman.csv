@@ -1,0 +1,14 @@
+metric,title,n_datasets,n_measures,friedman_chi2,friedman_p,best,best_rank
+u1_slope,U1 asymptotic slope of Delta-D,50,19,811.0909861542812,1.3843859437686301e-160,EDR,1.5
+u1_rel16,U1 relative Delta-D at a = 16,50,19,818.1578139066887,4.3329132515998504e-162,EDR,1.58
+u2_inf05,"U2 relative inflation, eps = 5 %",50,19,784.2237357518437,7.222169950764397e-155,EDR,2.22
+u2_inf10,"U2 relative inflation, eps = 10 %",50,19,786.7500397098532,2.0952372418803123e-155,EDR,2.28
+u2_inf20,"U2 relative inflation, eps = 20 %",50,19,777.3289803409455,2.114675055631807e-153,EDR,2.46
+u3j_p05,"U3 preservation, eps = 5 %, joint filter",50,19,751.740742935008,5.830069521723274e-148,EDR,1.49
+u3j_p10,"U3 preservation, eps = 10 %, joint filter",50,19,705.6774498760982,3.540864884305607e-138,EDR,1.82
+u3j_p20,"U3 preservation, eps = 20 %, joint filter",50,19,617.8221393034826,1.465991645172075e-119,EDR,2.0
+u3j_auc,"U3 preservation AUC, joint filter",50,19,797.2798960138647,1.2044196877052763e-157,EDR,1.51
+u3m_p05,"U3 preservation, eps = 5 %, per-measure filter",50,19,745.2986389428991,1.3637599958798874e-146,EDR,1.6
+u3m_p10,"U3 preservation, eps = 10 %, per-measure filter",50,19,709.1529728250956,6.47783012632547e-139,LCSS,1.82
+u3m_p20,"U3 preservation, eps = 20 %, per-measure filter",50,19,621.8148297179649,2.0962207826281886e-120,EDR,2.01
+u3m_auc,"U3 preservation AUC, per-measure filter",50,19,792.2103760974023,1.4437913528593855e-156,EDR,1.53

@@ -1,0 +1,23 @@
+\begin{table}[!ht]
+\centering
+\caption{Nearest-neighbour preservation (joint filter): preservation rate and AUC on $50$ UCR datasets (z-normalised, test split): \texttt{KAD$_1$} ($L=7$) against each other measure. Each cell is $a$--$b$--$c$ ($p$): datasets on which \texttt{KAD$_1$} ($L=7$) is better, equal, worse, and the Holm-adjusted $p$-value of a two-sided Wilcoxon signed-rank test over the $12$ rows of the column.}\label{tab:S-tests-u3}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & $\varepsilon=5\%$ & $\varepsilon=10\%$ & $\varepsilon=20\%$ & AUC \\
+\midrule
+\texttt{KAD$_2$} ($L{=}7$) & 47--3--0 ($<0.001$) & 41--9--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{KAD$_1$} (tuned) & 22--22--6 ($<0.001$) & 19--24--7 (0.002) & 7--40--3 (0.14) & 24--12--14 (0.003) \\
+\texttt{KAD$_2$} (tuned) & 47--3--0 ($<0.001$) & 41--9--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+Manhattan ($L_1$) & 47--3--0 ($<0.001$) & 40--10--0 ($<0.001$) & 24--25--1 ($<0.001$) & 49--0--1 ($<0.001$) \\
+\texttt{ED} & 47--3--0 ($<0.001$) & 42--8--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{DTW} & 47--3--0 ($<0.001$) & 42--8--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{cDTW} & 47--3--0 ($<0.001$) & 42--8--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{MSM} & 47--3--0 ($<0.001$) & 41--9--0 ($<0.001$) & 25--24--1 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{TWE} & 47--3--0 ($<0.001$) & 42--8--0 ($<0.001$) & 25--25--0 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{ERP} & 45--3--2 ($<0.001$) & 39--10--1 ($<0.001$) & 25--24--1 ($<0.001$) & 50--0--0 ($<0.001$) \\
+\texttt{LCSS} & 0--3--47 ($<0.001$) & 0--2--48 ($<0.001$) & 0--4--46 ($<0.001$) & 1--0--49 ($<0.001$) \\
+\texttt{EDR} & 0--1--49 ($<0.001$) & 0--2--48 ($<0.001$) & 0--3--47 ($<0.001$) & 0--0--50 ($<0.001$) \\
+\bottomrule
+\end{tabular}
+\end{table}

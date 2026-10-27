@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\caption{Raw (not normalised) against z-normalised series, all $50$ datasets, $13$ measures: Spearman correlation of the orderings of the measures and paired Wilcoxon tests per measure with Holm's correction over the $13$ measures.}\label{tab:S-raw-all50}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Spearman & Measures with $p_{\mathrm{Holm}}<0.05$ & Smallest $p_{\mathrm{Holm}}$ \\
+\midrule
+Single outlier: slope & 0.99 & 1.0 & 0.043 \\
+Single outlier: relative inflation, $M=16$ & 0.98 & 0.0 & 0.377 \\
+Multiple outliers: inflation 5\% & 0.99 & 0.0 & 1.000 \\
+Multiple outliers: inflation 10\% & 0.99 & 0.0 & 0.643 \\
+Multiple outliers: inflation 20\% & 0.98 & 0.0 & 0.689 \\
+NN preservation: preservation 5\% & 1.00 & 0.0 & 0.102 \\
+NN preservation: preservation 10\% & 0.98 & 0.0 & 0.203 \\
+NN preservation: preservation 20\% & 1.00 & 0.0 & 0.406 \\
+NN preservation: AUC & 0.98 & 0.0 & 0.102 \\
+1-NN clean accuracy & 0.91 & 0.0 & 0.508 \\
+1-NN relative drop 5\% & 0.98 & 0.0 & 0.102 \\
+1-NN relative drop 10\% & 0.97 & 0.0 & 0.102 \\
+1-NN relative drop 20\% & 0.99 & 0.0 & 0.102 \\
+\bottomrule
+\end{tabular}
+\end{table}

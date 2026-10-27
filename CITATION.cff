@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"
+type: software
+version: 1.0.0
+# date-released: to be filled in at release
+authors:
+  - family-names: Brito
+    given-names: "André M."
+    email: anm.brito@campus.fct.unl.pt
+    affiliation: "NOVA School of Science and Technology (NOVA FCT) and NOVA Math, Lisbon, Portugal; National Institute of Health Dr. Ricardo Jorge, Lisbon, Portugal"
+  - family-names: Kirk
+    given-names: Nathan
+    affiliation: "School of Mathematics and Statistics, University of St Andrews, UK"
+  - family-names: Patrício
+    given-names: Paula
+    affiliation: "NOVA School of Science and Technology (NOVA FCT) and NOVA Math, Lisbon, Portugal"
+  - family-names: Bispo
+    given-names: Regina
+    affiliation: "NOVA School of Science and Technology (NOVA FCT) and NOVA Math, Lisbon, Portugal; CREEM, University of St Andrews, UK"
+license: MIT
+# identifiers:                          # to be added when the Zenodo record exists
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+preferred-citation:
+  type: article
+  title: "A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"
+  authors:
+    - family-names: Brito
+      given-names: "André M."
+    - family-names: Kirk
+      given-names: Nathan
+    - family-names: Patrício
+      given-names: Paula
+    - family-names: Bispo
+      given-names: Regina
+  journal: "Data Mining and Knowledge Discovery"
+  year: 2026            # placeholder until publication
+  doi: "TO-BE-ADDED"    # placeholder until a DOI exists

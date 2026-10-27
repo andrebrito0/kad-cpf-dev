@@ -1,0 +1,24 @@
+\begin{table}[!ht]
+\centering
+\caption{Median across datasets under test-split sampling, with pooled sampling in parentheses (z-normalised).}\label{tab:S-sampling-medians}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Measure & Slope & Inflation, $\varepsilon=10\%$ & AUC \\
+\midrule
+\texttt{KAD$_1$} ($L{=}7$) & 0.32 (0.31) & 0.75 (0.78) & 0.49 (0.48) \\
+\texttt{KAD$_2$} ($L{=}7$) & 0.30 (0.30) & 1.39 (1.32) & 0.22 (0.24) \\
+\texttt{KAD$_1$} (tuned) & 0.37 (0.53) & 0.79 (0.95) & 0.45 (0.41) \\
+\texttt{KAD$_2$} (tuned) & 0.34 (0.40) & 1.68 (1.82) & 0.19 (0.14) \\
+Manhattan ($L_1$) & 1.00 (1.00) & 1.54 (1.63) & 0.31 (0.30) \\
+\texttt{ED} & 0.83 (0.84) & 2.53 (2.45) & 0.09 (0.09) \\
+\texttt{DTW} & 0.89 (0.91) & 4.22 (5.28) & 0.09 (0.08) \\
+\texttt{cDTW} & 0.91 (0.92) & 6.76 (6.72) & 0.07 (0.07) \\
+\texttt{MSM} & 1.00 (1.00) & 3.24 (3.34) & 0.09 (0.09) \\
+\texttt{TWE} & 2.00 (2.00) & 3.54 (3.67) & 0.08 (0.08) \\
+\texttt{ERP} & 1.00 (1.00) & 1.98 (1.87) & 0.29 (0.23) \\
+\texttt{LCSS} & 0.00 (0.00) & 0.34 (0.30) & 0.91 (0.93) \\
+\texttt{EDR} & 0.00 (0.00) & 0.26 (0.24) & 0.92 (0.94) \\
+\bottomrule
+\end{tabular}
+\end{table}
