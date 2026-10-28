@@ -1,14 +1,14 @@
 metric,title,n_datasets,n_measures,friedman_chi2,friedman_p,best,best_rank
-u1_slope,U1 asymptotic slope of Delta-D,50,19,811.3424149263227,1.2238671146394178e-160,LCSS,1.49
-u1_rel16,U1 relative Delta-D at a = 16,50,19,815.1738201592541,1.871038320770685e-161,LCSS,1.57
-u2_inf05,"U2 relative inflation, eps = 5 %",50,19,784.1021866892571,7.665219579850765e-155,EDR,2.14
-u2_inf10,"U2 relative inflation, eps = 10 %",50,19,787.818467403198,1.2414521487271221e-155,EDR,2.2
-u2_inf20,"U2 relative inflation, eps = 20 %",50,19,779.8215199929383,6.238632006326154e-154,EDR,2.36
-u3j_p05,"U3 preservation, eps = 5 %, joint filter",50,19,748.47517351842,2.8820306119844233e-147,EDR,1.66
-u3j_p10,"U3 preservation, eps = 10 %, joint filter",50,19,709.0846500132401,6.6977953709589665e-139,EDR,1.85
-u3j_p20,"U3 preservation, eps = 20 %, joint filter",50,19,607.9639250104867,1.782855980528014e-117,EDR,1.95
-u3j_auc,"U3 preservation AUC, joint filter",50,19,799.1245072450724,4.877915525236563e-158,EDR,1.47
-u3m_p05,"U3 preservation, eps = 5 %, per-measure filter",50,19,732.1887907945643,8.317962497964496e-144,EDR,1.79
-u3m_p10,"U3 preservation, eps = 10 %, per-measure filter",50,19,706.8192384769543,2.026627390229771e-138,LCSS,1.87
-u3m_p20,"U3 preservation, eps = 20 %, per-measure filter",50,19,589.9558199378406,1.1413424934871685e-113,EDR,2.15
-u3m_auc,"U3 preservation AUC, per-measure filter",50,19,786.8485317681798,1.9965478621646885e-155,EDR,1.6
+u1_slope,U1 asymptotic slope of Delta-D,50,13,561.1765095851059,2.0465193334416142e-112,LCSS,1.5
+u1_rel16,U1 relative Delta-D at a = 16,50,13,542.5682632420215,1.9001506354572373e-108,LCSS,1.51
+u2_inf05,"U2 relative inflation, eps = 5 %",50,13,514.91635923132,1.4796838981960783e-102,EDR,1.72
+u2_inf10,"U2 relative inflation, eps = 10 %",50,13,511.6696399074993,7.269491450812168e-102,EDR,1.7
+u2_inf20,"U2 relative inflation, eps = 20 %",50,13,503.5881899305938,3.818878633144369e-100,EDR,1.82
+u3j_p05,"U3 preservation, eps = 5 %, joint filter",50,13,497.83274875392306,6.40994871847132e-99,EDR,1.58
+u3j_p10,"U3 preservation, eps = 10 %, joint filter",50,13,479.3166494312306,5.5668669588338864e-95,EDR,1.68
+u3j_p20,"U3 preservation, eps = 20 %, joint filter",50,13,441.6457607433214,5.60765244048052e-87,EDR,1.78
+u3j_auc,"U3 preservation AUC, joint filter",50,13,525.5217317964579,8.153410948467201e-105,EDR,1.47
+u3m_p05,"U3 preservation, eps = 5 %, per-measure filter",50,13,484.7554041498915,3.881486317610942e-96,EDR,1.7
+u3m_p10,"U3 preservation, eps = 10 %, per-measure filter",50,13,472.3748427672959,1.6651795453321443e-93,EDR,1.82
+u3m_p20,"U3 preservation, eps = 20 %, per-measure filter",50,13,434.7315820659687,1.6446370939555248e-85,EDR,1.88
+u3m_auc,"U3 preservation AUC, per-measure filter",50,13,517.3721610074208,4.4380245394259776e-103,EDR,1.52

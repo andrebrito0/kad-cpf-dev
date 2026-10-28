@@ -1,15 +1,11 @@
-"""Kernel Attraction Distance (KAD) and Local Attractor Distance (LAD).
+"""Kernel Attraction Distance (KAD).
 
 The public entry point is :func:`kad_distance`. The numba implementation lives in ``kad/kad.py``.
 """
 from .kad import (  # noqa: F401
-    build_lad_weights,
     build_offsets,
     kad_local_scores,
     kad_pairwise,
-    lad_distance,
-    lad_local_scores,
-    lad_pairwise,
 )
 from . import kad as _impl
 
@@ -25,4 +21,4 @@ def kad_distance(x, y, L=7, p=1, kernel="equal", support="diamond", sigma=None):
     return _impl.kad_distance(x, y, L=L, kernel=kernel, p=p, sigma=sigma, support=support)
 
 
-__all__ = ["kad_distance", "kad_pairwise", "lad_distance", "lad_pairwise", "kad_local_scores", "lad_local_scores"]
+__all__ = ["kad_distance", "kad_pairwise", "kad_local_scores"]

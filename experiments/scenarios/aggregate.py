@@ -56,8 +56,7 @@ SYN_MAP = {"KAD1": "KAD1-L7", "KAD2": "KAD2-L7", "Manhattan": "Manhattan", "ED":
            "DTW": "DTW", "cDTW-L7": "cDTW-L7", "MSM": "MSM", "TWE": "TWE",
            "ERP": "ERP", "LCSS": "LCSS", "EDR": "EDR"}
 TEX = {"KAD1-L7": r"KAD$_1$-L7", "KAD2-L7": r"KAD$_2$-L7", "KAD1": r"KAD$_1$",
-       "KAD2": r"KAD$_2$", "KAD1-2.5%": r"KAD$_1$-2.5\%", "KAD1-5%": r"KAD$_1$-5\%",
-       "KAD2-2.5%": r"KAD$_2$-2.5\%", "KAD2-5%": r"KAD$_2$-5\%", "LAD1": r"LAD$_1$"}
+       "KAD2": r"KAD$_2$"}
 
 
 # ---------------------------------------------------------------- loading

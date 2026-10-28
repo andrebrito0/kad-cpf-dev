@@ -73,8 +73,6 @@ def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
     df = nn.df
     a0 = df[np.isclose(df.eps, 0)].pivot_table(index="dataset", columns="measure", values="test_acc")
     a2 = df[np.isclose(df.eps, 0.2)].pivot_table(index="dataset", columns="measure", values="test_acc")
-    fx = {m: 100 * ((a0[m] - a2[m]) / a0[m].where(a0[m] > 0)).mean() for m in ("KAD1-2.5%", "KAD1-5%")}
-    add("6.4", "fixed windows (2.5 %, 5 %): mean drop at eps=20 %", ", ".join(f"{m} {fmt(v, 1)} %" for m, v in fx.items()))
 
     r7 = "KAD1-L7"
     add("6.4+", "KAD1 (L=7) and KAD2 (L=7): mean clean accuracy", f"{acc0[r7].mean():.3f}, {acc0['KAD2-L7'].mean():.3f} (tuned: {acc0['KAD1'].mean():.3f}, {acc0['KAD2'].mean():.3f})")

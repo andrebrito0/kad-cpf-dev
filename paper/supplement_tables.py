@@ -291,26 +291,6 @@ def t_permeasure(sc):
 
 # ------------------------------------------------------------------ S5: 1-NN
 
-def t_fixed_windows(df):
-    meas = ["KAD1-L7", "KAD1-2.5%", "KAD1-5%", "KAD1", "KAD2-L7", "KAD2-2.5%", "KAD2-5%", "KAD2", "Manhattan", "ED"]
-    lab = {"KAD1-L7": r"\texttt{KAD$_1$}, $L=7$", "KAD1-2.5%": r"\texttt{KAD$_1$}, $L=2.5\%$ of $m$",
-           "KAD1-5%": r"\texttt{KAD$_1$}, $L=5\%$ of $m$", "KAD1": r"\texttt{KAD$_1$}, tuned",
-           "KAD2-L7": r"\texttt{KAD$_2$}, $L=7$", "KAD2-2.5%": r"\texttt{KAD$_2$}, $L=2.5\%$ of $m$",
-           "KAD2-5%": r"\texttt{KAD$_2$}, $L=5\%$ of $m$", "KAD2": r"\texttt{KAD$_2$}, tuned",
-           "Manhattan": r"Manhattan ($L_1$)", "ED": r"\texttt{ED}"}
-    acc, drop = nn_tables(df, meas)
-    rows = [[lab[m], num(acc[0.0][m].mean(), 3), *(num(100 * at(drop, e)[m].mean(), 1) for e in (.05, .1, .2))]
-            for m in meas]
-    rows.insert(4, r"\midrule")
-    rows.insert(9, r"\midrule")
-    write("S_fixed_windows.tex", table(
-        r"1-NN classification on $50$ UCR datasets (z-normalised) for fixed windows of \texttt{KAD} (equal kernel, diamond "
-        r"support) and the tuned versions: mean clean test accuracy and mean relative accuracy drop (\%) under the protocol of "
-        r"Section~\ref{M-sec:ucr-1nn}.",
-        "tab:S-fixed-windows", "lrrrr", ["Measure", "Clean acc.", r"Drop, $5\%$", r"Drop, $10\%$", r"Drop, $20\%$"], rows))
-
-
-
 # ------------------------------------------------------------------ S6: robustness checks
 
 def outlab(o):
@@ -438,7 +418,6 @@ def main(out=RESULTS_DIR / "paper" / "supplement"):
     t_friedman(sc, nn.acc, nn.drop)
     t_scen_tests(sc)
     t_permeasure(sc)
-    t_fixed_windows(nn.df)
     t_per_dataset(sc, nn.acc, nn.drop)
 
     sc_raw = S.Scenarios(RAW["scen"], norm=RAW["norm"])

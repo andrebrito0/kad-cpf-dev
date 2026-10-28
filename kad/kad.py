@@ -1,7 +1,7 @@
 """
-kad.py -- Kernel Attraction Distance (KAD) and Local Attractor Distance (LAD)
+kad.py -- Kernel Attraction Distance (KAD)
 
-Numba implementation of KAD and LAD as defined in the paper (kernel, support,
+Numba implementation of KAD as defined in the paper (kernel, support,
 admissibility rule, harmonic-mean dampening).
 
 Conventions
@@ -9,15 +9,14 @@ Conventions
 Series x, y: 1-D float64 numpy arrays of equal length n. NaN marks a
 missing observation.
 
-Base pointwise distance: d_pq(a, b) = |a - b|^p, p = 1 (KAD1/LAD1) or
-p = 2 (KAD2/LAD2). The outer aggregation is D = (sum_t S(t))^(1/p).
+Base pointwise distance: d_pq(a, b) = |a - b|^p, p = 1 (KAD1) or
+p = 2 (KAD2). The outer aggregation is D = (sum_t S(t))^(1/p).
 
 Kernel support D_L over signed integer offsets (i, j) in {-L..L}^2:
   - "diamond": |i| + |j| <= L                 (symmetric misalignment mapping)
   - "cross":   i == 0 or j == 0, |i|,|j| <= L (only one series lagged at a time,
                |D_L| = 4L + 1)
-Both use the lag ell = |i| + |j| for the kernel weight. LAD only reads the
-centre row/column, so the support does not apply to it.
+Both use the lag ell = |i| + |j| for the kernel weight.
 
 Lag ell = |i| + |j|. Weight kernels (unnormalised; normalisation is
 per-t, over admissible cells only):
@@ -75,16 +74,6 @@ def build_offsets(L: int, kernel: str = "equal", sigma: float | None = None,
     return (np.asarray(i_list, dtype=np.int64),
             np.asarray(j_list, dtype=np.int64),
             np.asarray(w_list, dtype=np.float64))
-
-
-def build_lad_weights(L: int, kernel: str = "equal", sigma: float | None = None):
-    """Return w_vec, shape (2L+1,), the centre-row weight w(s) for s in
-    -L..L (the centre row of the kernel matrix)."""
-    L = int(L)
-    w = np.empty(2 * L + 1, dtype=np.float64)
-    for si, s in enumerate(range(-L, L + 1)):
-        w[si] = _kernel_weight(abs(s), L, kernel, sigma)
-    return w
 
 
 # ============================================================
@@ -213,94 +202,6 @@ def _kad_pairwise_full(X, Y, i_off, j_off, w_off, p):
 
 
 # ============================================================
-# Numba core: LAD
-# ============================================================
-
-@njit(cache=True)
-def _lad_local_core(x, y, w_vec, L, p):
-    n = x.shape[0]
-    scores = np.full(n, np.nan)
-    rhos = np.full(n, np.nan)
-    r_vals = np.full(n, np.nan)
-    eps = 2.220446049250313e-16
-    for t in range(n):
-        xt = x[t]
-        yt = y[t]
-        if np.isnan(xt) or np.isnan(yt):
-            continue
-        d_tt = _pointwise_d(xt, yt, p)
-        best_row = np.inf
-        best_col = np.inf
-        for si in range(2 * L + 1):
-            s = si - L
-            idx = t + s
-            if idx < 0 or idx >= n:
-                continue
-            w = w_vec[si]
-            yv = y[idx]
-            if not np.isnan(yv):
-                dv = _pointwise_d(xt, yv, p) / w
-                if dv < best_row:
-                    best_row = dv
-            xv = x[idx]
-            if not np.isnan(xv):
-                dv2 = _pointwise_d(yt, xv, p) / w
-                if dv2 < best_col:
-                    best_col = dv2
-        if not np.isfinite(best_row) or not np.isfinite(best_col):
-            continue
-        r = (best_row + best_col) / 2.0
-        r_vals[t] = r
-        denom = d_tt + r
-        if denom < eps:
-            denom = eps
-        rho = 2.0 * r / denom
-        score = d_tt * rho
-        scores[t] = score
-        rhos[t] = rho
-    return scores, rhos, r_vals
-
-
-@njit(cache=True)
-def _lad_distance_core(x, y, w_vec, L, p) -> float:
-    scores, _, _ = _lad_local_core(x, y, w_vec, L, p)
-    total = 0.0
-    for t in range(scores.shape[0]):
-        v = scores[t]
-        if not np.isnan(v):
-            total += v
-    if p == 1:
-        return total
-    else:
-        return math.sqrt(total)
-
-
-@njit(parallel=True, cache=True)
-def _lad_pairwise_symmetric(X, w_vec, L, p):
-    n = X.shape[0]
-    D = np.zeros((n, n))
-    for a in prange(n):
-        for b in range(a + 1, n):
-            d = _lad_distance_core(X[a], X[b], w_vec, L, p)
-            D[a, b] = d
-            D[b, a] = d
-    return D
-
-
-@njit(parallel=True, cache=True)
-def _lad_pairwise_full(X, Y, w_vec, L, p):
-    nx = X.shape[0]
-    ny = Y.shape[0]
-    D = np.zeros((nx, ny))
-    for a in prange(nx):
-        for b in range(ny):
-            D[a, b] = _lad_distance_core(X[a], Y[b], w_vec, L, p)
-    return D
-
-
-# ============================================================
-# Public Python API
-# ============================================================
 
 def _prep(x):
     return np.ascontiguousarray(np.asarray(x, dtype=np.float64))
@@ -341,35 +242,6 @@ def kad_pairwise(X, Y=None, L: int = 7, kernel: str = "equal", p: int = 1,
     return _kad_pairwise_full(X, Y, i_off, j_off, w_off, p)
 
 
-def lad_distance(x, y, L: int, kernel: str = "equal", p: int = 1,
-                  sigma: float | None = None) -> float:
-    x = _prep(x)
-    y = _prep(y)
-    if x.shape[0] != y.shape[0]:
-        raise ValueError("x and y must have the same length")
-    w_vec = build_lad_weights(L, kernel, sigma)
-    return float(_lad_distance_core(x, y, w_vec, int(L), p))
-
-
-def lad_local_scores(x, y, L: int, kernel: str = "equal", p: int = 1,
-                      sigma: float | None = None):
-    x = _prep(x)
-    y = _prep(y)
-    w_vec = build_lad_weights(L, kernel, sigma)
-    scores, rhos, r_vals = _lad_local_core(x, y, w_vec, int(L), p)
-    return scores, rhos
-
-
-def lad_pairwise(X, Y=None, L: int = 7, kernel: str = "equal", p: int = 1,
-                  sigma: float | None = None):
-    X = np.ascontiguousarray(np.asarray(X, dtype=np.float64))
-    w_vec = build_lad_weights(L, kernel, sigma)
-    if Y is None:
-        return _lad_pairwise_symmetric(X, w_vec, int(L), p)
-    Y = np.ascontiguousarray(np.asarray(Y, dtype=np.float64))
-    return _lad_pairwise_full(X, Y, w_vec, int(L), p)
-
-
 # ============================================================
 # Self-tests
 # ============================================================
@@ -393,13 +265,9 @@ def _run_self_tests():
 
     d_kad1_l0 = kad_distance(x, y, L=0, kernel="equal", p=1)
     d_kad2_l0 = kad_distance(x, y, L=0, kernel="equal", p=2)
-    d_lad1_l0 = lad_distance(x, y, L=0, kernel="equal", p=1)
-    d_lad2_l0 = lad_distance(x, y, L=0, kernel="equal", p=2)
 
     all_ok &= _check("KAD1(L=0) == Manhattan", np.isclose(d_kad1_l0, manhattan))
     all_ok &= _check("KAD2(L=0) == ED", np.isclose(d_kad2_l0, euclid))
-    all_ok &= _check("LAD1(L=0) == Manhattan", np.isclose(d_lad1_l0, manhattan))
-    all_ok &= _check("LAD2(L=0) == ED", np.isclose(d_lad2_l0, euclid))
 
     # --- 2. D(x,x) = 0 and symmetry, for all kernels ------------------
     for kernel in ("equal", "linear", "gaussian"):
@@ -411,20 +279,12 @@ def _run_self_tests():
             dyx = kad_distance(y, x, L=5, kernel=kernel, p=p)
             all_ok &= _check(f"KAD symmetry [{kernel},p={p}]",
                               np.isclose(dxy, dyx))
-        dxx_lad = lad_distance(x, x, L=5, kernel=kernel, p=1)
-        all_ok &= _check(f"LAD D(x,x)=0 [{kernel}]", np.isclose(dxx_lad, 0.0, atol=1e-8))
-        dxy_lad = lad_distance(x, y, L=5, kernel=kernel, p=1)
-        dyx_lad = lad_distance(y, x, L=5, kernel=kernel, p=1)
-        all_ok &= _check(f"LAD symmetry [{kernel}]", np.isclose(dxy_lad, dyx_lad))
 
     # --- 3. Pairwise matrices symmetric with zero diagonal ------------
     X = rng.normal(size=(6, n))
     D = kad_pairwise(X, L=3, kernel="linear", p=1)
     all_ok &= _check("KAD pairwise symmetric", np.allclose(D, D.T))
     all_ok &= _check("KAD pairwise zero diag", np.allclose(np.diag(D), 0.0, atol=1e-8))
-    D_lad = lad_pairwise(X, L=3, kernel="gaussian", p=1)
-    all_ok &= _check("LAD pairwise symmetric", np.allclose(D_lad, D_lad.T))
-    all_ok &= _check("LAD pairwise zero diag", np.allclose(np.diag(D_lad), 0.0, atol=1e-8))
 
     # --- 4. Proposition 2 (resistance to an isolated outlier) ----------
     n2 = 41
@@ -467,8 +327,6 @@ def _run_self_tests():
     for kernel in ("equal", "linear", "gaussian"):
         d = kad_distance(x_nan, y_nan, L=4, kernel=kernel, p=1)
         all_ok &= _check(f"KAD NaN -> finite distance [{kernel}]", np.isfinite(d))
-    d_lad_nan = lad_distance(x_nan, y_nan, L=4, kernel="equal", p=1)
-    all_ok &= _check("LAD NaN -> finite distance", np.isfinite(d_lad_nan))
 
     print()
     print("ALL TESTS PASSED" if all_ok else "SOME TESTS FAILED")

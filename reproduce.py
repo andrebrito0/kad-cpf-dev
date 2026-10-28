@@ -9,8 +9,8 @@ paper       Tables and figures of Section 6, the seed-variation table, the norma
             (skipped when GunPoint has not been downloaded). About 30 s. Default output: results/paper (overwrites the shipped copies).
 benchmark   Section 6.4, 1-NN classification under contamination, 50 UCR datasets (or --datasets), z-normalised and raw series.
             Needs the UCR data (python -m data.download_ucr). Writes, in the layout of the shipped results:
-            <out>/benchmark/scope50_test_spike_mag6, <out>/benchmark/analysis, <out>/benchmark_L7, <out>/benchmark_raw, <out>/benchmark_raw_L7.
-            About 28 CPU-hours (z-normalised), 32 (raw), 0.8 for each of the two L = 7 runs.
+            <out>/benchmark/scope50_test_spike_mag6, <out>/benchmark_L7, <out>/benchmark_raw, <out>/benchmark_raw_L7.
+            About 19 CPU-hours (z-normalised), 20 (raw), 0.8 for each of the two L = 7 runs.
 scenarios   Sections 6.1-6.3, the three outlier scenarios: 40 distinct same-class pairs (first two scenarios) or 40 triplets (third) per
             dataset from the test split, spikes of 6 sd, magnitudes up to 16 sd, eps in {1, 2, 5, 10, 20}%, seed 0
             (experiments/scenarios/common_ucr.py), draw cap 800 for triplets. The tuned parameters of the measures are read from the benchmark
@@ -31,9 +31,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ENV = {**os.environ, "PYTHONPATH": str(ROOT)}
 
-# the 23 measures of the benchmark (no Hampel pre-filters); KAD1 and KAD2 are tuned over the window L only (equal kernel, diamond support)
-MEASURES = ("ED Manhattan DTW cDTW-L cDTW-2.5% cDTW-5% cDTW-L7 MSM TWE ERP LCSS EDR KAD1 KAD2 KAD1-2.5% KAD1-5% KAD2-2.5% KAD2-5% "
-            "KAD1-L0 KAD2-L0 LAD1 LAD1-2.5% LAD1-5%").split()
+# the measures of the 1-NN benchmark (the other KAD versions, with L = 7, are run separately); KAD1 and KAD2 are tuned over the window L only
+# (equal kernel, diamond support)
+MEASURES = "ED Manhattan DTW cDTW-L MSM TWE ERP LCSS EDR KAD1 KAD2".split()
 FIXED_L7 = ["KAD1-L7", "KAD2-L7"]
 SETTINGS = ["--regime", "test", "--contam", "spike", "--mag", "6", "--eps", "0", "0.05", "0.1", "0.2", "--n-seeds", "5", "--seed", "0"]
 
@@ -72,7 +72,6 @@ def benchmark(a):
     out, ds = Path(a.out), datasets(a.datasets)
     b = ["--datasets", *ds, *SETTINGS, "--n-jobs", a.n_jobs]
     run("experiments.benchmark.benchmark", *b, "--measures", *MEASURES, "--out", out / "benchmark" / "scope50_test_spike_mag6")
-    run("experiments.benchmark.analyse", "--results-dir", out / "benchmark" / "scope50_test_spike_mag6", "--out-dir", out / "benchmark" / "analysis")
     # KAD1 and KAD2 with the fixed window L = 7 (nothing to tune), same data, seeds and contamination
     run("experiments.benchmark.benchmark", *b, "--measures", *FIXED_L7, "--out", out / "benchmark_L7")
     # raw (not normalised) series: the parameters of MSM, TWE, ERP, LCSS and EDR are scaled by the training sd (see README)

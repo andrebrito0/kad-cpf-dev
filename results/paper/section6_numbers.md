@@ -35,14 +35,14 @@ Primary regime: z-normalised series, pairs and triplets from the test split, 50 
 | 6.2 | EDR inflates less than KAD1 at 10 % on N datasets, p_Holm | 40, p=0.012 |
 | 6.2 | LCSS inflates less than KAD1 at 10 % on N datasets, p_Holm | 41, p=0.0066 |
 | 6.3 | all datasets reached 40 joint triplets; median draws | 50 of 50, median 76 |
-| 6.3 | per-measure filter: median AUC KAD1 / EDR (joint -> per-measure) | KAD1 0.49 -> 0.40; EDR 0.92 -> 0.86 |
+| 6.3 | per-measure filter: median AUC KAD1 / EDR (joint -> per-measure) | KAD1 0.49 -> 0.40; EDR 0.92 -> 0.85 |
 | 6.3 | median preservation of KAD1 at 5 % and 10 % | 0.78, 0.40 |
 | 6.3 | median preservation at 10 %: Manhattan, ERP, KAD2 (L7) | 0.09, 0.04, 0.03 |
 | 6.3 | median preservation at 10 %: MSM, TWE, ED, DTW, cDTW (none) | MSM 0.00, TWE 0.00, ED 0.00, DTW 0.00, cDTW-L7 0.00 |
-| 6.3 | KAD1 AUC higher than every accumulating measure: min wins, max p_Holm | 49, p=6e-09 |
+| 6.3 | KAD1 AUC higher than every accumulating measure: min wins, max p_Holm | 49, p=4.5e-09 |
 | 6.3 | median AUC EDR, LCSS | 0.92, 0.91 |
 | 6.3 | EDR AUC higher than KAD1's on N datasets, p_Holm | 50, p=2.1e-14 |
-| 6.3 | LCSS AUC higher than KAD1's on N datasets, p_Holm | 49, p=6e-09 |
+| 6.3 | LCSS AUC higher than KAD1's on N datasets, p_Holm | 49, p=4.5e-09 |
 | 6.3 | (extra) KAD1 tuned AUC median and KAD2 tuned | 0.45, 0.19 |
 | 6.4 | KAD1 best mean rank on the drop at every eps | 0.05: best=KAD1-L7 (4.4), 0.1: best=KAD1-L7 (4.4), 0.2: best=KAD1-L7 (3.3) |
 | 6.4 | KAD1 mean drop (%) at 5/10/20 | 0.1, 0.1, 0.4 |
@@ -56,7 +56,6 @@ Primary regime: z-normalised series, pairs and triplets from the test split, 50 
 | 6.4 | EDR mean clean accuracy, p_Holm | 0.808, p=0.05 |
 | 6.4 | LCSS vs KAD1 clean accuracy, p_Holm | 0.081 |
 | 6.4 | KAD1 tuning ended in a tie in N of 50 datasets | 33 of 50 |
-| 6.4 | fixed windows (2.5 %, 5 %): mean drop at eps=20 % | KAD1-2.5% 0.0 %, KAD1-5% 0.0 % |
 | 6.4+ | KAD1 (L=7) and KAD2 (L=7): mean clean accuracy | 0.771, 0.757 (tuned: 0.775, 0.760) |
 | 6.4+ | KAD1 (L=7): mean drop (%) at 5/10/20 and best mean rank of the drop at every eps | -0.3, -0.2, 0.0 | best=KAD1-L7, KAD1-L7, KAD1-L7 |
 | 6.4+ | KAD1 (L=7) against Manhattan: drop at 5/10/20 (wins-ties-losses, p_Holm) | 25-7-18 (p=0.16); 32-3-15 (p=0.025); 36-1-13 (p=0.00084) |

@@ -21,7 +21,7 @@ import pandas as pd
 
 from config import DATA_DIR as DATA_DIR_DEFAULT, RESULTS_DIR                 # noqa: E402
 from experiments.benchmark import benchmark as bm      # noqa: E402  load_dataset, znorm, seeded_rng
-from measures.measures import MEASURES, frac_L         # noqa: E402
+from measures.measures import MEASURES         # noqa: E402
 
 OUT_DIR = RESULTS_DIR / "scenarios"
 PER_DATASET_DIR = OUT_DIR / "per_dataset"
@@ -65,22 +65,17 @@ MAG = 6.0                  # spike size in units of sd(series)
 EPS_GRID = [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
 L_PROP2 = 7                # window of Proposition 2
 
-TUNED = ["KAD1", "KAD2", "LAD1", "DTW", "cDTW-L", "MSM", "TWE", "ERP", "LCSS", "EDR"]
+TUNED = ["KAD1", "KAD2", "DTW", "MSM", "TWE", "ERP", "LCSS", "EDR"]
 _P2 = {"L": L_PROP2, "kernel": "equal", "support": "diamond"}
-# name -> (registry name, params, KAD power p or None, fraction for fixed windows)
+# name -> (registry name, params, KAD power p or None)
 FIXED = {
-    "KAD1-L7":   ("KAD1", _P2, 1, None),
-    "KAD2-L7":   ("KAD2", _P2, 2, None),
-    "KAD1-2.5%": ("KAD1-2.5%", {}, 1, 0.025),
-    "KAD1-5%":   ("KAD1-5%", {}, 1, 0.05),
-    "KAD2-2.5%": ("KAD2-2.5%", {}, 2, 0.025),
-    "KAD2-5%":   ("KAD2-5%", {}, 2, 0.05),
-    "cDTW-L7":   ("cDTW-L7", {}, None, None),
-    "Manhattan": ("Manhattan", {}, None, None),
-    "ED":        ("ED", {}, None, None),
+    "KAD1-L7":   ("KAD1", _P2, 1),
+    "KAD2-L7":   ("KAD2", _P2, 2),
+    "cDTW-L7":   ("cDTW-L7", {}, None),
+    "Manhattan": ("Manhattan", {}, None),
+    "ED":        ("ED", {}, None),
 }
-ORDER = ["KAD1-L7", "KAD2-L7", "KAD1", "KAD2", "KAD1-2.5%", "KAD1-5%", "KAD2-2.5%",
-         "KAD2-5%", "LAD1", "Manhattan", "ED", "DTW", "cDTW-L", "cDTW-L7", "MSM", "TWE",
+ORDER = ["KAD1-L7", "KAD2-L7", "KAD1", "KAD2", "Manhattan", "ED", "DTW", "cDTW-L7", "MSM", "TWE",
          "ERP", "LCSS", "EDR"]
 LABELS = {"DTW": "DTW (aeon, squared cost)"}   # used in tables that name the DTW cost
 
@@ -137,7 +132,7 @@ def load_params(dataset):
 
 
 def build_battery(dataset, length, tuned_params=None, source=""):
-    """The 19 measures of the scenarios for a series length. `tuned_params` maps the
+    """The 13 measures of the scenarios for a series length. `tuned_params` maps the
     tuned measure names to their parameter dicts (read from the benchmark)."""
     if tuned_params is None:
         tuned_params, source = load_params(dataset)
@@ -149,18 +144,13 @@ def build_battery(dataset, length, tuned_params=None, source=""):
             m.kad_p = 1 if name == "KAD1" else 2
             m.L_eff = _kad_L(p["L"], length)
             m.prop2 = p.get("kernel") == "equal" and p.get("support", "diamond") == "diamond"
-        elif name == "LAD1":
-            m.L_eff = _kad_L(p["L"], length)
-        elif name == "cDTW-L":
-            m.L_eff = int(p["L"])
         elif name in ("DTW", "ERP", "LCSS", "EDR"):
             m.L_eff = int(np.ceil(p.get("window", 0.0) * length))   # band half-width
         out[name] = m
-    for name, (reg, p, kad_p, frac) in FIXED.items():
+    for name, (reg, p, kad_p) in FIXED.items():
         m = Measure(name, reg, p, kad_p=kad_p, source="fixed")
         if kad_p:
-            L = p["L"] if frac is None else frac_L(length, frac)
-            m.L_eff = _kad_L(L, length)
+            m.L_eff = _kad_L(p["L"], length)
             m.prop2 = True
         elif name == "cDTW-L7":
             m.L_eff = L_PROP2

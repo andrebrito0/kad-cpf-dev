@@ -8,15 +8,15 @@ Spearman correlation of the measure rankings (median across datasets), and the n
 
 | outcome | n datasets | Spearman | measures that differ |
 |---|---|---|---|
-| U1 slope | 50 | 0.993 | 1 of 13 |
+| U1 slope | 50 | 0.993 | 0 of 13 |
 | U1 rel. dD at M=16 | 50 | 0.984 | 0 of 13 |
 | U2 inflation 5% | 50 | 0.989 | 0 of 13 |
 | U2 inflation 10% | 50 | 0.995 | 0 of 13 |
 | U2 inflation 20% | 50 | 0.984 | 0 of 13 |
 | U3 preservation 5% | 50 | 0.996 | 0 of 13 |
 | U3 preservation 10% | 50 | 0.978 | 0 of 13 |
-| U3 preservation 20% | 50 | 0.997 | 0 of 13 |
-| U3 AUC | 50 | 0.978 | 0 of 13 |
+| U3 preservation 20% | 50 | 1.000 | 0 of 13 |
+| U3 AUC | 50 | 0.984 | 0 of 13 |
 
 KAD1 against Manhattan, LCSS, EDR, MSM, DTW (wins-ties-losses of KAD1, p_Holm), znorm | raw; a verdict is 'better', 'worse' or 'not different' at p_Holm < 0.05:
 
@@ -44,17 +44,17 @@ KAD1 against Manhattan, LCSS, EDR, MSM, DTW (wins-ties-losses of KAD1, p_Holm), 
 | U2 inflation 10% | DTW | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |
 | U2 inflation 20% | Manhattan | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |
 | U2 inflation 20% | LCSS | 9-0-41 (p=0.0031) | 9-0-41 (p=0.0024) | no |
-| U2 inflation 20% | EDR | 10-0-40 (p=0.0031) | 9-0-41 (p=0.0023) | no |
+| U2 inflation 20% | EDR | 10-0-40 (p=0.0031) | 9-0-41 (p=0.0024) | no |
 | U2 inflation 20% | MSM | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |
 | U2 inflation 20% | DTW | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |
-| U3 preservation 5% | Manhattan | 47-3-0 (p=2.6e-08) | 44-6-0 (p=2.8e-08) | no |
-| U3 preservation 5% | LCSS | 0-3-47 (p=2.6e-08) | 1-5-44 (p=2.8e-08) | no |
-| U3 preservation 5% | EDR | 0-1-49 (p=1.3e-08) | 0-3-47 (p=2.8e-08) | no |
-| U3 preservation 5% | MSM | 47-3-0 (p=2.6e-08) | 47-3-0 (p=2.8e-08) | no |
-| U3 preservation 5% | DTW | 47-3-0 (p=2.6e-08) | 47-3-0 (p=2.8e-08) | no |
+| U3 preservation 5% | Manhattan | 47-3-0 (p=2.4e-08) | 44-6-0 (p=2.8e-08) | no |
+| U3 preservation 5% | LCSS | 0-2-48 (p=1.9e-08) | 1-3-46 (p=2.8e-08) | no |
+| U3 preservation 5% | EDR | 0-2-48 (p=1.9e-08) | 0-3-47 (p=2.8e-08) | no |
+| U3 preservation 5% | MSM | 47-3-0 (p=2.4e-08) | 47-3-0 (p=2.8e-08) | no |
+| U3 preservation 5% | DTW | 47-3-0 (p=2.4e-08) | 47-3-0 (p=2.8e-08) | no |
 | U3 preservation 10% | Manhattan | 40-10-0 (p=1.6e-07) | 42-8-0 (p=1.1e-07) | no |
-| U3 preservation 10% | LCSS | 0-2-48 (p=1.9e-08) | 0-4-46 (p=4.2e-08) | no |
-| U3 preservation 10% | EDR | 0-2-48 (p=1.9e-08) | 0-4-46 (p=4.2e-08) | no |
+| U3 preservation 10% | LCSS | 0-2-48 (p=1.9e-08) | 0-3-47 (p=2.9e-08) | no |
+| U3 preservation 10% | EDR | 0-2-48 (p=1.9e-08) | 0-3-47 (p=2.9e-08) | no |
 | U3 preservation 10% | MSM | 41-9-0 (p=1.6e-07) | 43-7-0 (p=1.1e-07) | no |
 | U3 preservation 10% | DTW | 42-8-0 (p=1.6e-07) | 43-7-0 (p=1.1e-07) | no |
 | U3 preservation 20% | Manhattan | 24-25-1 (p=0.00012) | 27-23-0 (p=5.3e-05) | no |
@@ -62,8 +62,8 @@ KAD1 against Manhattan, LCSS, EDR, MSM, DTW (wins-ties-losses of KAD1, p_Holm), 
 | U3 preservation 20% | EDR | 0-3-47 (p=2.8e-08) | 0-3-47 (p=2.9e-08) | no |
 | U3 preservation 20% | MSM | 25-24-1 (p=0.00012) | 26-23-1 (p=5.3e-05) | no |
 | U3 preservation 20% | DTW | 25-25-0 (p=0.00012) | 27-23-0 (p=5.3e-05) | no |
-| U3 AUC | Manhattan | 49-0-1 (p=6e-09) | 49-0-1 (p=5.3e-09) | no |
-| U3 AUC | LCSS | 1-0-49 (p=6e-09) | 1-0-49 (p=4.3e-14) | no |
+| U3 AUC | Manhattan | 49-0-1 (p=4.5e-09) | 49-0-1 (p=3.8e-09) | no |
+| U3 AUC | LCSS | 1-0-49 (p=4.5e-09) | 1-0-49 (p=3.2e-14) | no |
 | U3 AUC | EDR | 0-0-50 (p=2.1e-14) | 0-0-50 (p=2.1e-14) | no |
 | U3 AUC | MSM | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |
 | U3 AUC | DTW | 50-0-0 (p=2.1e-14) | 50-0-0 (p=2.1e-14) | no |

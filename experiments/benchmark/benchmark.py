@@ -220,7 +220,7 @@ def tune_measure(measure_name, spec, X_train, y_train, length, scale=1.0):
     """LOOCV 1-NN accuracy on the (clean) training split over the grid.
 
     Ties: if the spec defines "tiebreak" (params -> sortable key), the tied
-    entry with the LARGEST key wins (KAD / LAD / cDTW-L: largest L, then equal
+    entry with the LARGEST key wins (KAD / cDTW-L: largest L, then equal
     kernel, then diamond support -- the most resistant setting, consistent
     with Proposition 2). Otherwise the first grid entry wins (e.g. DTW keeps
     the smallest window, the usual convention). Also returns the number of
@@ -311,23 +311,18 @@ def _run_dataset(name, shape, measures_to_run, eps_list, seed, mag, results_dir,
     rows = []
     for mname in measures_to_run:
         spec = MEASURES[mname]
-        preprocess = spec.get("preprocess")
         label = mname
 
-        # tune on the clean (possibly preprocessed) training split
-        train_for_tune = preprocess(Xtr, Xtr)[0] if preprocess else Xtr
+        # tune on the clean training split
         try:
             best_params, loocv_acc, tune_s, n_tied = tune_measure(
-                mname, spec, train_for_tune, ytr, length, scale)
+                mname, spec, Xtr, ytr, length, scale)
         except Exception as e:
             print(f"  [error tuning] {name}/{mname}: {e}", file=sys.stderr)
             continue
 
         for (eps, r), (tr, te) in contam_sets.items():
-            if preprocess:
-                train_p, test_p = preprocess(tr, te)
-            else:
-                train_p, test_p = tr, te
+            train_p, test_p = tr, te
             t0 = time.time()
             try:
                 D = spec["pairwise"](test_p, train_p, best_params, length)
@@ -385,10 +380,6 @@ def main():
     p.add_argument("--regime", choices=["test", "both"], default="test")
     p.add_argument("--contam", choices=["spike", "burst"], default="spike")
     p.add_argument("--burst-len", type=int, default=5)
-    p.add_argument("--fixed-max-L", type=int, default=50,
-                   help="cap on L for the fixed 2.5%%/5%% KAD/LAD/cDTW variants")
-    p.add_argument("--fixed-min-L", type=int, default=7,
-                   help="minimum L for the fixed 2.5%%/5%% variants")
     p.add_argument("--n-seeds", type=int, default=5)
     p.add_argument("--norm", choices=["znorm", "raw"], default="znorm",
                    help="znorm: z-normalise every series (default). raw: series as distributed; "
@@ -406,9 +397,6 @@ def main():
     p.add_argument("--overwrite", action="store_true")
     p.add_argument("--list", action="store_true")
     args = p.parse_args()
-    # must be set before measures.py is imported (also inherited by the workers)
-    os.environ["KAD_FIXED_MAX_L"] = str(args.fixed_max_L)
-    os.environ["KAD_FIXED_MIN_L"] = str(args.fixed_min_L)
     from measures.measures import get_measure_names
 
     data_dir = Path(args.data_dir)

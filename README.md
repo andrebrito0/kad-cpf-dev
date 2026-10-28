@@ -54,7 +54,7 @@ Three commands, from the repository root (the second and third need the UCR data
 # (1) tables and figures of Section 6, the seed-variation table, the normalisation results and the supplementary tables, from the shipped results (no data needed), about 30 s
 python reproduce.py paper [--out results/paper]
 
-# (2) the 1-NN benchmark (Section 6.4): 27.8 CPU-hours for the main run, 32.4 for the raw run, 0.8 for each KAD L = 7 run
+# (2) the 1-NN benchmark (Section 6.4): 19 CPU-hours for the main run, 20 for the raw run, 0.8 for each KAD L = 7 run
 python -m data.download_ucr && python reproduce.py benchmark [--out results/rerun] [--datasets Beef Chinatown ...]
 
 # (3) the three scenarios (Sections 6.1-6.3): about 4 minutes for the 50 datasets
@@ -103,8 +103,8 @@ Shared code: `paper/section6_stats.py` (per-dataset values, tests), `paper/latex
 
 The tables in the manuscript are the generated ones, formatted by hand: the manuscript omits the "Theory" column of `tab:scenario-single-ratio`, and prints `0.0` where the generated `tab:ucr-1nn` has `-0.0` (KAD1, L = 7, drop at 20%).
 
-Layout: `kad/` (method), `measures/` (registry of the compared measures: aeon wrappers and KAD; it keeps the full registry because the shipped results contain all 23 measures of the main run),
-`experiments/benchmark/` and `experiments/scenarios/` (the experiments), `paper/` (tables and figures), `results/` (shipped outputs: benchmark CSVs and analysis, the scenario aggregates and
+Layout: `kad/` (method), `measures/` (registry of the 13 compared measures: aeon wrappers and KAD),
+`experiments/benchmark/` and `experiments/scenarios/` (the experiments), `paper/` (tables and figures), `results/` (shipped outputs: benchmark CSVs, the scenario aggregates and
 their compact per-dataset summaries, the paper outputs), `data/` (dataset list and downloader).
 
 `results/scenarios_*/compact/` holds the per-dataset medians and means that the paper uses (about 1 MB per regime, z-normalised and raw); the per-pair outputs they are computed from (160 MB per regime) are not included.
