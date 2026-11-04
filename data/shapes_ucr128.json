@@ -1,0 +1,1026 @@
+{
+  "ACSF1": {
+    "n_train": 100,
+    "n_test": 100,
+    "length": 1460,
+    "n_classes": 10,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Adiac": {
+    "n_train": 390,
+    "n_test": 391,
+    "length": 176,
+    "n_classes": 37,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "AllGestureWiimoteX": {
+    "n_train": 300,
+    "n_test": 700,
+    "length": 500,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "AllGestureWiimoteY": {
+    "n_train": 300,
+    "n_test": 700,
+    "length": 500,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "AllGestureWiimoteZ": {
+    "n_train": 300,
+    "n_test": 700,
+    "length": 500,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "ArrowHead": {
+    "n_train": 36,
+    "n_test": 175,
+    "length": 251,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "BME": {
+    "n_train": 30,
+    "n_test": 150,
+    "length": 128,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Beef": {
+    "n_train": 30,
+    "n_test": 30,
+    "length": 470,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "BeetleFly": {
+    "n_train": 20,
+    "n_test": 20,
+    "length": 512,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "BirdChicken": {
+    "n_train": 20,
+    "n_test": 20,
+    "length": 512,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "CBF": {
+    "n_train": 30,
+    "n_test": 900,
+    "length": 128,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Car": {
+    "n_train": 60,
+    "n_test": 60,
+    "length": 577,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Chinatown": {
+    "n_train": 20,
+    "n_test": 343,
+    "length": 24,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ChlorineConcentration": {
+    "n_train": 467,
+    "n_test": 3840,
+    "length": 166,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "CinCECGTorso": {
+    "n_train": 40,
+    "n_test": 1380,
+    "length": 1639,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Coffee": {
+    "n_train": 28,
+    "n_test": 28,
+    "length": 286,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Computers": {
+    "n_train": 250,
+    "n_test": 250,
+    "length": 720,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "CricketX": {
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300,
+    "n_classes": 12,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "CricketY": {
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300,
+    "n_classes": 12,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "CricketZ": {
+    "n_train": 390,
+    "n_test": 390,
+    "length": 300,
+    "n_classes": 12,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Crop": {
+    "n_train": 7200,
+    "n_test": 16800,
+    "length": 46,
+    "n_classes": 24,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "DiatomSizeReduction": {
+    "n_train": 16,
+    "n_test": 306,
+    "length": 345,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "DistalPhalanxOutlineAgeGroup": {
+    "n_train": 400,
+    "n_test": 139,
+    "length": 80,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "DistalPhalanxOutlineCorrect": {
+    "n_train": 600,
+    "n_test": 276,
+    "length": 80,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "DistalPhalanxTW": {
+    "n_train": 400,
+    "n_test": 139,
+    "length": 80,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "DodgerLoopDay": {
+    "n_train": 78,
+    "n_test": 80,
+    "length": 288,
+    "n_classes": 7,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "DodgerLoopGame": {
+    "n_train": 20,
+    "n_test": 138,
+    "length": 288,
+    "n_classes": 2,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "DodgerLoopWeekend": {
+    "n_train": 20,
+    "n_test": 138,
+    "length": 288,
+    "n_classes": 2,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "ECG200": {
+    "n_train": 100,
+    "n_test": 100,
+    "length": 96,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ECG5000": {
+    "n_train": 500,
+    "n_test": 4500,
+    "length": 140,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ECGFiveDays": {
+    "n_train": 23,
+    "n_test": 861,
+    "length": 136,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "EOGHorizontalSignal": {
+    "n_train": 362,
+    "n_test": 362,
+    "length": 1250,
+    "n_classes": 12,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "EOGVerticalSignal": {
+    "n_train": 362,
+    "n_test": 362,
+    "length": 1250,
+    "n_classes": 12,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Earthquakes": {
+    "n_train": 322,
+    "n_test": 139,
+    "length": 512,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ElectricDevices": {
+    "n_train": 8926,
+    "n_test": 7711,
+    "length": 96,
+    "n_classes": 7,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "EthanolLevel": {
+    "n_train": 504,
+    "n_test": 500,
+    "length": 1751,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FaceAll": {
+    "n_train": 560,
+    "n_test": 1690,
+    "length": 131,
+    "n_classes": 14,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FaceFour": {
+    "n_train": 24,
+    "n_test": 88,
+    "length": 350,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FacesUCR": {
+    "n_train": 200,
+    "n_test": 2050,
+    "length": 131,
+    "n_classes": 14,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FiftyWords": {
+    "n_train": 450,
+    "n_test": 455,
+    "length": 270,
+    "n_classes": 50,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Fish": {
+    "n_train": 175,
+    "n_test": 175,
+    "length": 463,
+    "n_classes": 7,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FordA": {
+    "n_train": 3601,
+    "n_test": 1320,
+    "length": 500,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FordB": {
+    "n_train": 3636,
+    "n_test": 810,
+    "length": 500,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FreezerRegularTrain": {
+    "n_train": 150,
+    "n_test": 2850,
+    "length": 301,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "FreezerSmallTrain": {
+    "n_train": 28,
+    "n_test": 2850,
+    "length": 301,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Fungi": {
+    "n_train": 18,
+    "n_test": 186,
+    "length": 201,
+    "n_classes": 18,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "GestureMidAirD1": {
+    "n_train": 208,
+    "n_test": 130,
+    "length": 360,
+    "n_classes": 26,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "GestureMidAirD2": {
+    "n_train": 208,
+    "n_test": 130,
+    "length": 360,
+    "n_classes": 26,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "GestureMidAirD3": {
+    "n_train": 208,
+    "n_test": 130,
+    "length": 360,
+    "n_classes": 26,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "GesturePebbleZ1": {
+    "n_train": 132,
+    "n_test": 172,
+    "length": 455,
+    "n_classes": 6,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "GesturePebbleZ2": {
+    "n_train": 146,
+    "n_test": 158,
+    "length": 455,
+    "n_classes": 6,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "GunPoint": {
+    "n_train": 50,
+    "n_test": 150,
+    "length": 150,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "GunPointAgeSpan": {
+    "n_train": 135,
+    "n_test": 316,
+    "length": 150,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "GunPointMaleVersusFemale": {
+    "n_train": 135,
+    "n_test": 316,
+    "length": 150,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "GunPointOldVersusYoung": {
+    "n_train": 136,
+    "n_test": 315,
+    "length": 150,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Ham": {
+    "n_train": 109,
+    "n_test": 105,
+    "length": 431,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "HandOutlines": {
+    "n_train": 1000,
+    "n_test": 370,
+    "length": 2709,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Haptics": {
+    "n_train": 155,
+    "n_test": 308,
+    "length": 1092,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Herring": {
+    "n_train": 64,
+    "n_test": 64,
+    "length": 512,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "HouseTwenty": {
+    "n_train": 40,
+    "n_test": 119,
+    "length": 2000,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "InlineSkate": {
+    "n_train": 100,
+    "n_test": 550,
+    "length": 1882,
+    "n_classes": 7,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "InsectEPGRegularTrain": {
+    "n_train": 62,
+    "n_test": 249,
+    "length": 601,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "InsectEPGSmallTrain": {
+    "n_train": 17,
+    "n_test": 249,
+    "length": 601,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "InsectWingbeatSound": {
+    "n_train": 220,
+    "n_test": 1980,
+    "length": 256,
+    "n_classes": 11,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ItalyPowerDemand": {
+    "n_train": 67,
+    "n_test": 1029,
+    "length": 24,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "LargeKitchenAppliances": {
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Lightning2": {
+    "n_train": 60,
+    "n_test": 61,
+    "length": 637,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Lightning7": {
+    "n_train": 70,
+    "n_test": 73,
+    "length": 319,
+    "n_classes": 7,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Mallat": {
+    "n_train": 55,
+    "n_test": 2345,
+    "length": 1024,
+    "n_classes": 8,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Meat": {
+    "n_train": 60,
+    "n_test": 60,
+    "length": 448,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MedicalImages": {
+    "n_train": 381,
+    "n_test": 760,
+    "length": 99,
+    "n_classes": 10,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MelbournePedestrian": {
+    "n_train": 1194,
+    "n_test": 2439,
+    "length": 24,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "MiddlePhalanxOutlineAgeGroup": {
+    "n_train": 400,
+    "n_test": 154,
+    "length": 80,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MiddlePhalanxOutlineCorrect": {
+    "n_train": 600,
+    "n_test": 291,
+    "length": 80,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MiddlePhalanxTW": {
+    "n_train": 399,
+    "n_test": 154,
+    "length": 80,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MixedShapesRegularTrain": {
+    "n_train": 500,
+    "n_test": 2425,
+    "length": 1024,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MixedShapesSmallTrain": {
+    "n_train": 100,
+    "n_test": 2425,
+    "length": 1024,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "MoteStrain": {
+    "n_train": 20,
+    "n_test": 1252,
+    "length": 84,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "NonInvasiveFetalECGThorax1": {
+    "n_train": 1800,
+    "n_test": 1965,
+    "length": 750,
+    "n_classes": 42,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "NonInvasiveFetalECGThorax2": {
+    "n_train": 1800,
+    "n_test": 1965,
+    "length": 750,
+    "n_classes": 42,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "OSULeaf": {
+    "n_train": 200,
+    "n_test": 242,
+    "length": 427,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "OliveOil": {
+    "n_train": 30,
+    "n_test": 30,
+    "length": 570,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "PLAID": {
+    "n_train": 537,
+    "n_test": 537,
+    "length": 1344,
+    "n_classes": 11,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "PhalangesOutlinesCorrect": {
+    "n_train": 1800,
+    "n_test": 858,
+    "length": 80,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Phoneme": {
+    "n_train": 214,
+    "n_test": 1896,
+    "length": 1024,
+    "n_classes": 39,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "PickupGestureWiimoteZ": {
+    "n_train": 50,
+    "n_test": 50,
+    "length": 361,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "PigAirwayPressure": {
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000,
+    "n_classes": 52,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "PigArtPressure": {
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000,
+    "n_classes": 52,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "PigCVP": {
+    "n_train": 104,
+    "n_test": 208,
+    "length": 2000,
+    "n_classes": 52,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Plane": {
+    "n_train": 105,
+    "n_test": 105,
+    "length": 144,
+    "n_classes": 7,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "PowerCons": {
+    "n_train": 180,
+    "n_test": 180,
+    "length": 144,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ProximalPhalanxOutlineAgeGroup": {
+    "n_train": 400,
+    "n_test": 205,
+    "length": 80,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ProximalPhalanxOutlineCorrect": {
+    "n_train": 600,
+    "n_test": 291,
+    "length": 80,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ProximalPhalanxTW": {
+    "n_train": 400,
+    "n_test": 205,
+    "length": 80,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "RefrigerationDevices": {
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Rock": {
+    "n_train": 20,
+    "n_test": 50,
+    "length": 2844,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ScreenType": {
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SemgHandGenderCh2": {
+    "n_train": 300,
+    "n_test": 600,
+    "length": 1500,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SemgHandMovementCh2": {
+    "n_train": 450,
+    "n_test": 450,
+    "length": 1500,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SemgHandSubjectCh2": {
+    "n_train": 450,
+    "n_test": 450,
+    "length": 1500,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ShakeGestureWiimoteZ": {
+    "n_train": 50,
+    "n_test": 50,
+    "length": 385,
+    "n_classes": 10,
+    "adjusted": true,
+    "n_series_with_nan": 0
+  },
+  "ShapeletSim": {
+    "n_train": 20,
+    "n_test": 180,
+    "length": 500,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ShapesAll": {
+    "n_train": 600,
+    "n_test": 600,
+    "length": 512,
+    "n_classes": 60,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SmallKitchenAppliances": {
+    "n_train": 375,
+    "n_test": 375,
+    "length": 720,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SmoothSubspace": {
+    "n_train": 150,
+    "n_test": 150,
+    "length": 15,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SonyAIBORobotSurface1": {
+    "n_train": 20,
+    "n_test": 601,
+    "length": 70,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SonyAIBORobotSurface2": {
+    "n_train": 27,
+    "n_test": 953,
+    "length": 65,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "StarLightCurves": {
+    "n_train": 1000,
+    "n_test": 8236,
+    "length": 1024,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Strawberry": {
+    "n_train": 613,
+    "n_test": 370,
+    "length": 235,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SwedishLeaf": {
+    "n_train": 500,
+    "n_test": 625,
+    "length": 128,
+    "n_classes": 15,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Symbols": {
+    "n_train": 25,
+    "n_test": 995,
+    "length": 398,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "SyntheticControl": {
+    "n_train": 300,
+    "n_test": 300,
+    "length": 60,
+    "n_classes": 6,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ToeSegmentation1": {
+    "n_train": 40,
+    "n_test": 228,
+    "length": 277,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "ToeSegmentation2": {
+    "n_train": 36,
+    "n_test": 130,
+    "length": 343,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Trace": {
+    "n_train": 100,
+    "n_test": 100,
+    "length": 275,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "TwoLeadECG": {
+    "n_train": 23,
+    "n_test": 1139,
+    "length": 82,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "TwoPatterns": {
+    "n_train": 1000,
+    "n_test": 4000,
+    "length": 128,
+    "n_classes": 4,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "UMD": {
+    "n_train": 36,
+    "n_test": 144,
+    "length": 150,
+    "n_classes": 3,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "UWaveGestureLibraryAll": {
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 945,
+    "n_classes": 8,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "UWaveGestureLibraryX": {
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315,
+    "n_classes": 8,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "UWaveGestureLibraryY": {
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315,
+    "n_classes": 8,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "UWaveGestureLibraryZ": {
+    "n_train": 896,
+    "n_test": 3582,
+    "length": 315,
+    "n_classes": 8,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Wafer": {
+    "n_train": 1000,
+    "n_test": 6164,
+    "length": 152,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Wine": {
+    "n_train": 57,
+    "n_test": 54,
+    "length": 234,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "WordSynonyms": {
+    "n_train": 267,
+    "n_test": 638,
+    "length": 270,
+    "n_classes": 25,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Worms": {
+    "n_train": 181,
+    "n_test": 77,
+    "length": 900,
+    "n_classes": 5,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "WormsTwoClass": {
+    "n_train": 181,
+    "n_test": 77,
+    "length": 900,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  },
+  "Yoga": {
+    "n_train": 300,
+    "n_test": 3000,
+    "length": 426,
+    "n_classes": 2,
+    "adjusted": false,
+    "n_series_with_nan": 0
+  }
+}
