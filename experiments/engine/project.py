@@ -32,6 +32,8 @@ def rates(pilot):
         if not folder.exists():
             continue
         for f in folder.rglob("*.npz"):
+            if ".tmp" in f.name:                       # partial file of a killed task
+                continue
             measure = f.parent.name
             z = np.load(f)
             acc[(stage, measure)][0] += float(z["secs"])

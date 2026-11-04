@@ -3,9 +3,11 @@
 #   scripts/launch.sh configs/A_main_znorm.yaml [n_jobs]
 #   scripts/launch.sh scenarios-znorm [n_jobs]      # tier D, after tier A
 #   scripts/launch.sh scenarios-raw   [n_jobs]      # raw scenarios, after tier C
+#   scripts/launch.sh s1-diff   [n_jobs]            # gate 2b: engine vs benchmark.py (raw, B variants, adjusted data)
+#   scripts/launch.sh s1-resume [n_jobs]            # gate 2c: kill-and-resume gives identical results
 set -euo pipefail
 cd "$(dirname "$0")/.."
-WHAT=${1:?usage: scripts/launch.sh <config.yaml | scenarios-znorm | scenarios-raw> [n_jobs]}
+WHAT=${1:?usage: scripts/launch.sh <config.yaml | scenarios-znorm | scenarios-raw | s1-diff | s1-resume> [n_jobs]}
 N=${2:-20}
 MAX=${KAD_MAX_CORES:-20}
 
@@ -20,6 +22,12 @@ case "$WHAT" in
   scenarios-znorm)
     CMD="python -m experiments.scenarios.run_all --scope runs/A_main_znorm/test_spike_mag6 --sample test --norm znorm --n-jobs $N --out runs/D_scenarios_znorm"
     NAME=kad_D_scenarios_znorm ;;
+  s1-diff)
+    CMD="python -m experiments.engine.differential --n-jobs $N"
+    NAME=kad_S1_diff ;;
+  s1-resume)
+    CMD="python -m experiments.engine.resume_test --n-jobs $N"
+    NAME=kad_S1_resume ;;
   scenarios-raw)
     CMD="python -m experiments.scenarios.run_all --scope runs/C_raw/test_spike_mag6_raw --sample test --norm raw --n-jobs $N --out runs/D_scenarios_raw"
     NAME=kad_D_scenarios_raw ;;

@@ -83,7 +83,7 @@ Wilcoxon signed-rank KAD1 vs every other measure with Holm correction (now 14 co
 curves, run time. Tier B and C results are reported as separate tables, never pooled with A. Complete-case rule unchanged.
 Datasets run under a fallback (section 8) stay in the analysis and are marked in every table.
 
-## 7. Gates (must pass before a tier counts)
+## 7. Gates (must pass before tier A starts; gate 3 after every tier)
 
 1. **Correctness** (`pytest -m "not data"`, a few minutes): KAD L0 = Manhattan / ED, symmetry, identity, Proposition 2 limit;
    Straw L0 = ED, spike removal by StrawMed, StrawMean attenuation 1/sqrt(2L+1); chunked LOOCV and evaluation identical to the
@@ -91,6 +91,13 @@ Datasets run under a fallback (section 8) stay in the analysis and are marked in
 2. **Reproduction** (`pytest -m data`): the 128 datasets load, adjusted ones are equal-length with no NaN, nothing dropped;
    Chinatown, ItalyPowerDemand, Coffee and ECG200 rerun on turing (with deliberately small blocks) give the shipped scope50 parameters and accuracies. Any mismatch is
    investigated before tier A; differences caused only by the data source (`.tsv` vs `.ts` rounding) are documented in section 9.
+2b. **Differential** (`scripts/launch.sh s1-diff`): the engine against the original `benchmark.py` (the reference
+   implementation) on Coffee and two adjusted datasets (DodgerLoopDay, ShakeGestureWiimoteZ), tiny blocks, for every
+   configuration the tiers use: z-norm test / both / burst / mag 3, and raw. Every row identical (`runs/S1/differential.txt`).
+2c. **Resume** (`scripts/launch.sh s1-resume`): S0 hard-killed once during tuning and once during evaluation, relaunched to
+   the end; every row identical to the uninterrupted S0 run (`runs/S1/resume.txt`).
+2d. **Scenarios** (`pytest -m data tests/test_scenarios_v1.py`): U1-U3 on the S0 datasets reproduce v1 for the v1 measures,
+   except where a strawman window enlarges the boundary margin B (by design, section 3: B covers every measure's window).
 3. **Run integrity** (`python -m experiments.engine.checks`, after each tier): every dataset x measure x eps x seed present,
    no task errors, L = 0 sanity (a measure tuned to L = 0 has the accuracy of its lock-step equivalent; mismatches listed),
    manifest complete (commit, config, host, versions).

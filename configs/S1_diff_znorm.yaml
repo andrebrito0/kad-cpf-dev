@@ -1,0 +1,17 @@
+# Gate 2b (SAP amendment 01, section 7): the engine against the original benchmark.py on every z-normalised configuration
+# of tiers A and B, on one standard and two ADJUSTED datasets, with tiny blocks. Driven by experiments.engine.differential.
+name: S1_diff_znorm
+runs_dir: runs/S1
+norm: znorm
+datasets: [Coffee, DodgerLoopDay, ShakeGestureWiimoteZ]
+measures: default
+contaminations:
+  - {regime: test, contam: spike, mag: 6}
+  - {regime: both, contam: spike, mag: 6}
+  - {regime: test, contam: burst, mag: 6}
+  - {regime: test, contam: spike, mag: 3}
+eps: [0, 0.05, 0.1, 0.2]
+n_seeds: 3
+seed: 0
+burst_len: 5
+work_target: 2.0e6

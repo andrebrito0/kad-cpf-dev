@@ -15,6 +15,8 @@ def _recent(folder, since):
     n = 0
     if folder.exists():
         for p in folder.rglob("*.npz"):
+            if ".tmp" in p.name:
+                continue
             try:
                 if p.stat().st_mtime >= since:
                     n += 1

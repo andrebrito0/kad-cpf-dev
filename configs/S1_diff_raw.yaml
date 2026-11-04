@@ -1,0 +1,12 @@
+# Gate 2b, raw normalisation (tier C's code path: scaled grids, own tuning). See S1_diff_znorm.yaml.
+name: S1_diff_raw
+runs_dir: runs/S1
+norm: raw
+datasets: [Coffee, DodgerLoopDay, ShakeGestureWiimoteZ]
+measures: default
+contaminations:
+  - {regime: test, contam: spike, mag: 6}
+eps: [0, 0.05, 0.1, 0.2]
+n_seeds: 3
+seed: 0
+work_target: 2.0e6

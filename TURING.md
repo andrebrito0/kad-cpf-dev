@@ -29,6 +29,10 @@ git commit -m "scope128 dataset lists from the official archive" && git push
 ```bash
 scripts/launch.sh configs/S0_gate.yaml            # 4 small datasets, minutes
 pytest -m data                                    # gate 2: data + reproduction of the shipped scope50 rows
+scripts/launch.sh s1-diff                         # gate 2b: engine vs benchmark.py (raw, B variants, adjusted data)
+scripts/launch.sh s1-resume                       # gate 2c: kill-and-resume = uninterrupted (after s1-diff finishes)
+python -m experiments.scenarios.run_all --scope runs/S0/S0_gate/test_spike_mag6 --sample test --n-jobs 18 --out runs/S0/scenarios
+pytest -m data -rs                                # all data gates, incl. 2d (scenarios vs v1)
 scripts/launch.sh configs/S2_pilot.yaml           # timing pilot, about a day at most
 python -m experiments.engine.project --pilot configs/S2_pilot.yaml --config configs/A_main_znorm.yaml \
     --apply-fallbacks runs/A_fallbacks.json --cap-days 14
