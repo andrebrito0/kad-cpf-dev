@@ -46,7 +46,9 @@ git add runs/A_fallbacks.json && git commit -m "tier A fallbacks (SAP 8)" && git
 | C | `scripts/launch.sh configs/C_raw.yaml` | checks |
 | D raw | `scripts/launch.sh scenarios-raw` | |
 
-While a tier runs: `scripts/status.sh configs/<tier>.yaml`. To stop: `tmux attach -t kad_<tier>` then `Ctrl+C`.
+While a tier runs: `scripts/status.sh configs/<tier>.yaml`. Without tmux (turing), `launch.sh` starts a detached background
+process instead: follow it with `tail -f logs/<latest>.log`, stop it with `kill -- -$(cat logs/kad_<tier>.pid)`.
+With tmux: `tmux attach -t kad_<tier>`, then `Ctrl+C`.
 Relaunching the same command resumes (finished tasks, tuning results and CSVs are kept).
 
 ## 3. Where things land
