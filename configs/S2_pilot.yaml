@@ -1,0 +1,27 @@
+# S2 timing pilot (SAP amendment 01, section 5). Five small datasets run completely; on the large ones only
+# pilot_sample tasks per (stage, measure) are timed. Used only by experiments.engine.project; own runs folder.
+# Keep work_target equal to tier A's so the task shapes are the real ones.
+name: S2_pilot
+runs_dir: runs/pilot
+norm: znorm
+datasets: [ItalyPowerDemand, ECG200, GunPoint, Lightning7, Strawberry,
+           Wafer, ElectricDevices, FordA, Phoneme, EthanolLevel, PLAID,
+           StarLightCurves, HandOutlines, NonInvasiveFetalECGThorax1, UWaveGestureLibraryAll]
+measures: default
+contaminations:
+  - {regime: test, contam: spike, mag: 6}
+eps: [0, 0.05, 0.1, 0.2]
+n_seeds: 5
+seed: 0
+work_target: 4.0e10
+pilot_sample:
+  Wafer: 8
+  ElectricDevices: 8
+  FordA: 8
+  Phoneme: 8
+  EthanolLevel: 8
+  PLAID: 8
+  StarLightCurves: 8
+  HandOutlines: 8
+  NonInvasiveFetalECGThorax1: 8
+  UWaveGestureLibraryAll: 8

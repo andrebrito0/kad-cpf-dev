@@ -19,10 +19,7 @@ for n in names:
         mu, sd = X.mean(1), X.std(1, ddof=1)      # sample sd: the UCR archive normalises with n-1
         ok = (np.abs(mu) < 0.01) & (np.abs(sd - 1) < 0.01)
         if split == "all":
-            rows.append(dict(dataset=n, n_series=len(X), length=X.shape[1], share_normalised=ok.mean(),
-                             already_normalised=bool(ok.all()),
-                             mean_median=np.median(mu), mean_min=mu.min(), mean_max=mu.max(),
-                             sd_median=np.median(sd), sd_min=sd.min(), sd_max=sd.max()))
+            rows.append(dict(dataset=n, n_series=len(X), length=X.shape[1], share_normalised=ok.mean(), already_normalised=bool(ok.all()), mean_median=np.median(mu), mean_min=mu.min(), mean_max=mu.max(), sd_median=np.median(sd), sd_min=sd.min(), sd_max=sd.max()))
 df = pd.DataFrame(rows)
 df.to_csv(ROOT / "data" / "dataset_normalisation.csv", index=False)
 print(df.round(3).to_string(index=False))

@@ -9,3 +9,10 @@ __pycache__/
 .venv/
 results/*_tmp/
 results/rerun/
+# turing runs: outputs stay out of git, except the small decision files of SAP amendment 01, section 8
+runs/*
+!runs/*.json
+logs/
+data/*.zip
+data/Missing_value_and_variable_length_datasets_adjusted/
+old_runs/

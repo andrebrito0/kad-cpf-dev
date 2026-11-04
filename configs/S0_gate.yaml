@@ -1,0 +1,14 @@
+# Gate 2 (SAP amendment 01, section 7): rerun four scope50 datasets on turing and compare with the shipped results
+# (tests/test_reproduction.py reads this run). work_target is deliberately tiny so every matrix is split into many
+# blocks: the gate also checks the chunking on real data. Own runs folder, never mixed with the tiers.
+name: S0_gate
+runs_dir: runs/S0
+norm: znorm
+datasets: [Chinatown, ItalyPowerDemand, Coffee, ECG200]
+measures: default
+contaminations:
+  - {regime: test, contam: spike, mag: 6}
+eps: [0, 0.05, 0.1, 0.2]
+n_seeds: 5
+seed: 0
+work_target: 2.0e6

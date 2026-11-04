@@ -1,0 +1,17 @@
+# Tier B (SAP amendment 01, sections 5 and 8): the three other contamination configurations, z-normalised, evaluation
+# only (tuning comes from tier A's cache), 3 seeds, on the B scope fixed before the run by
+#   python -m experiments.engine.project --pilot configs/S2_pilot.yaml --config configs/B_variants_znorm.yaml --b-scope runs/B_scope.json --cap-days 7
+name: B_variants_znorm
+norm: znorm
+datasets: data/datasets_ucr128.txt
+exclude_file: runs/B_scope.json
+measures: default
+contaminations:
+  - {regime: both, contam: spike, mag: 6}
+  - {regime: test, contam: burst, mag: 6}
+  - {regime: test, contam: spike, mag: 3}
+eps: [0, 0.05, 0.1, 0.2]
+n_seeds: 3
+seed: 0
+burst_len: 5
+work_target: 4.0e10

@@ -55,7 +55,16 @@ def load_dataset(name, data_dir):
     """Return (X_train, y_train, X_test, y_test) as 2D float arrays (n, m),
     or None if the dataset has unequal-length series.
     Series containing any missing value are dropped individually (no
-    interpolation); the dataset is skipped only if a split ends up empty."""
+    interpolation); the dataset is skipped only if a split ends up empty.
+
+    Data source: if data_dir holds the official UCR 2018 archive (.tsv files,
+    data/ucr.py), that is used, with the archive's adjusted version for the
+    variable-length / missing-value datasets (SAP amendment 01). Otherwise the
+    aeon .ts files (timeseriesclassification.com), as for the paper's results."""
+    from data.ucr import is_official_layout, load_official
+    if is_official_layout(name, data_dir):
+        Xtr2, ytr, Xte2, yte, _ = load_official(name, data_dir)
+        return _drop_incomplete(name, Xtr2, np.asarray(ytr), Xte2, np.asarray(yte))
     try:
         Xtr, ytr = _load_split(name, "train", data_dir)
         Xte, yte = _load_split(name, "test", data_dir)
@@ -79,7 +88,11 @@ def load_dataset(name, data_dir):
         return None
     if Xtr2.shape[1] != Xte2.shape[1]:
         return None
-    ytr, yte = np.asarray(ytr), np.asarray(yte)
+    return _drop_incomplete(name, Xtr2, np.asarray(ytr), Xte2, np.asarray(yte))
+
+
+def _drop_incomplete(name, Xtr2, ytr, Xte2, yte):
+    """Drop series with any missing value (none with the adjusted UCR data)."""
     keep_tr = ~np.isnan(Xtr2).any(axis=1)
     keep_te = ~np.isnan(Xte2).any(axis=1)
     n_drop = int((~keep_tr).sum() + (~keep_te).sum())
@@ -129,7 +142,6 @@ def dataset_cost(shape):
     n_test = shape["n_test"]
     length = shape["length"]
     return (n_train ** 2 / 2 + n_test * n_train) * length ** 2
-
 
 # ============================================================
 # Z-normalisation, contamination

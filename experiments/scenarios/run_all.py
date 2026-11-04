@@ -2,7 +2,7 @@
 run_all.py -- run the three scenarios (U1-U3) on UCR series and the aggregation.
 
     python -m experiments.scenarios.run_all --datasets Chinatown ECG200 --sample test --n-jobs 2 --out results/scenarios_tmp
-    python -m experiments.scenarios.run_all --scope results/benchmark/scope50_test_spike_mag6 --sample test --out results/scenarios_tmp
+    python -m experiments.scenarios.run_all --scope runs/A_main_znorm/test_spike_mag6 --sample test --out runs/D_scenarios_znorm
 
 --datasets   names of the UCR datasets
 --scope      a benchmark results folder; its datasets (CSV file names) are used
