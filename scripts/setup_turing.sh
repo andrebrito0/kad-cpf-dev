@@ -14,7 +14,22 @@ case "$ver" in
      echo "Point PYTHON at a 3.12 interpreter, e.g. PYTHON=~/miniconda3/envs/kad/bin/python $0"; exit 1 ;;
 esac
 
-[ -d .venv ] || "$PY" -m venv .venv
+if [ ! -x .venv/bin/python ]; then
+  rm -rf .venv
+  if ! "$PY" -m venv .venv 2>/dev/null; then
+    # no ensurepip (Ubuntu without python3.x-venv, no admin): venv without pip, then pip from PyPI
+    rm -rf .venv
+    echo "python -m venv unavailable; creating the venv without pip and bootstrapping pip from PyPI"
+    "$PY" -m venv --without-pip .venv
+    if ! { curl -sSL --max-time 60 https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py && .venv/bin/python /tmp/get-pip.py; }; then
+      URL=$(curl -s https://pypi.org/pypi/pip/json | .venv/bin/python -c \
+        "import sys,json; print([u['url'] for u in json.load(sys.stdin)['urls'] if u['url'].endswith('.whl')][0])")
+      F=/tmp/$(basename "$URL")
+      curl -sSL -o "$F" "$URL"
+      .venv/bin/python "$F/pip" install --no-index "$F"
+    fi
+  fi
+fi
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
