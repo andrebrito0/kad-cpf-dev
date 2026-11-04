@@ -4,7 +4,7 @@ KAD_DATA_DIR     folder with the UCR 2018 archive, one sub-folder per dataset (d
 KAD_RESULTS_DIR  folder with the shipped results and where new runs write by default (default: results)
 
 Scripts are run from the repository root as modules, e.g. ``python -m experiments.benchmark.benchmark``
-(``reproduce.py`` runs them all from the repository root).
+(run them from the repository root; see TURING.md).
 """
 import os
 from pathlib import Path

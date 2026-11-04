@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import DATA_DIR as DATA_DIR_DEFAULT, RESULTS_DIR                 # noqa: E402
+from config import DATA_DIR as DATA_DIR_DEFAULT, RESULTS_DIR, ROOT                 # noqa: E402
 from experiments.benchmark import benchmark as bm      # noqa: E402  load_dataset, znorm, seeded_rng
 from measures.measures import MEASURES         # noqa: E402
 
@@ -28,7 +28,8 @@ PER_DATASET_DIR = OUT_DIR / "per_dataset"
 DATA_DIR = bm.DATA_DIR_DEFAULT
 
 # Benchmark folders the tuned parameters are read from, in order of preference.
-PARAM_SOURCES = [RESULTS_DIR / "benchmark" / "scope50_test_spike_mag6"]
+# tuned parameters: tier A of the scope128 runs (SAP amendment 01); run_all --scope overrides
+PARAM_SOURCES = [ROOT / "runs" / "A_main_znorm" / "test_spike_mag6"]
 
 # Run configuration. The defaults are the original behaviour: pooled train + test,
 # z-normalised, results under results/scenarios/. configure() changes them for one process; run_all.py
@@ -66,6 +67,9 @@ EPS_GRID = [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
 L_PROP2 = 7                # window of Proposition 2
 
 TUNED = ["KAD1", "KAD2", "DTW", "MSM", "TWE", "ERP", "LCSS", "EDR"]
+# strawman baselines (SAP amendment 01): used when the benchmark source has them, so the paper's shipped results
+# (which do not) still run unchanged
+TUNED_OPTIONAL = ["StrawMed", "StrawMean"]
 _P2 = {"L": L_PROP2, "kernel": "equal", "support": "diamond"}
 # name -> (registry name, params, KAD power p or None)
 FIXED = {
@@ -76,7 +80,7 @@ FIXED = {
     "ED":        ("ED", {}, None),
 }
 ORDER = ["KAD1-L7", "KAD2-L7", "KAD1", "KAD2", "Manhattan", "ED", "DTW", "cDTW-L7", "MSM", "TWE",
-         "ERP", "LCSS", "EDR"]
+         "ERP", "LCSS", "EDR", "StrawMed", "StrawMean"]
 LABELS = {"DTW": "DTW (aeon, squared cost)"}   # used in tables that name the DTW cost
 
 
@@ -123,7 +127,7 @@ def load_params(dataset):
         df = pd.read_csv(f, usecols=["measure", "eps", "seed_rep", "params"])
         df = df[(df.eps == df.eps.min()) & (df.seed_rep == 0)]
         got = {r.measure: json.loads(r.params) for r in df.itertuples()
-               if r.measure in TUNED}
+               if r.measure in TUNED + TUNED_OPTIONAL}
         missing = [m for m in TUNED if m not in got]
         if not missing:
             return got, src.name
@@ -137,7 +141,7 @@ def build_battery(dataset, length, tuned_params=None, source=""):
     if tuned_params is None:
         tuned_params, source = load_params(dataset)
     out = {}
-    for name in TUNED:
+    for name in TUNED + [n for n in TUNED_OPTIONAL if n in tuned_params]:
         p = tuned_params[name]
         m = Measure(name, name, p, source=source)
         if name in ("KAD1", "KAD2"):
@@ -146,6 +150,8 @@ def build_battery(dataset, length, tuned_params=None, source=""):
             m.prop2 = p.get("kernel") == "equal" and p.get("support", "diamond") == "diamond"
         elif name in ("DTW", "ERP", "LCSS", "EDR"):
             m.L_eff = int(np.ceil(p.get("window", 0.0) * length))   # band half-width
+        elif name in TUNED_OPTIONAL:
+            m.L_eff = _kad_L(p["L"], length)                         # smoothing half-width
         out[name] = m
     for name, (reg, p, kad_p) in FIXED.items():
         m = Measure(name, reg, p, kad_p=kad_p, source="fixed")
@@ -155,7 +161,7 @@ def build_battery(dataset, length, tuned_params=None, source=""):
         elif name == "cDTW-L7":
             m.L_eff = L_PROP2
         out[name] = m
-    return [out[n] for n in ORDER]
+    return [out[n] for n in ORDER if n in out]
 
 
 def boundary_margin(battery, length):

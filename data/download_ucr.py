@@ -13,7 +13,6 @@ from aeon.datasets import load_classification
 
 from config import DATA_DIR, ROOT
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--names", nargs="*", default=None, help="dataset names (default: the 50 of the paper)")

@@ -1,8 +1,9 @@
 """
 measures.py -- registry of the distance measures of the paper with their tuning grids.
 
-Policy: every baseline comes from an established Python library (aeon).
-Only the proposed measure (KAD, kad.py) is implemented from scratch.
+Policy: every baseline comes from an established Python library (aeon; scipy for the
+smoothers of the strawman baselines). Only the proposed measure (KAD, kad.py) is
+implemented from scratch.
 
 Each entry in MEASURES maps a measure name to a dict:
   {
@@ -28,6 +29,7 @@ from __future__ import annotations
 import itertools
 
 import numpy as np
+from scipy.ndimage import median_filter, uniform_filter1d
 
 from aeon.distances import (
     euclidean_pairwise_distance,
@@ -140,6 +142,36 @@ def _kad_pw_factory(p, fixed_L=None):
 
 
 # ============================================================
+# Strawman baselines: ED after a moving-window smoother
+# ============================================================
+
+def smooth(X, L, how):
+    """Centred moving median / mean over 2L + 1 points along each row of X (n, m), with
+    nearest-value padding at the ends. L = 0 returns X unchanged, so the strawman equals ED."""
+    X = np.asarray(X, dtype=np.float64)
+    if L <= 0:
+        return X
+    w = 2 * L + 1
+    if how == "median":
+        return median_filter(X, size=(1, w), mode="nearest")
+    if how == "mean":
+        return uniform_filter1d(X, size=w, axis=1, mode="nearest")
+    raise ValueError(f"unknown smoother: {how!r}")
+
+
+def _straw_pw_factory(how):
+    """ED(smooth(A), smooth(B)); L tuned on KAD's grid, capped at length // 4 like KAD."""
+    ed = _make_aeon_pairwise(euclidean_pairwise_distance)
+
+    def _pw(X, Y, params, length):
+        L = min(int(params["L"]), length // 4) if params["L"] > 0 else 0
+        Xs = smooth(X, L, how)
+        Ys = None if Y is None else smooth(Y, L, how)
+        return ed(Xs, Ys, {}, length)
+    return _pw
+
+
+# ============================================================
 # Measure registry
 # ============================================================
 
@@ -220,6 +252,19 @@ MEASURES = {
         "grid": _kad_grid_L,
         "tiebreak": _tiebreak_window,
         "pairwise": _kad_pw_factory(p=2),
+    },
+    # ---- strawman baselines (SAP amendment 01): ED on smoothed series, L tuned as for KAD
+    "StrawMed": {
+        "family": "strawman",
+        "grid": _cdtw_grid,
+        "tiebreak": _tiebreak_window,
+        "pairwise": _straw_pw_factory("median"),
+    },
+    "StrawMean": {
+        "family": "strawman",
+        "grid": _cdtw_grid,
+        "tiebreak": _tiebreak_window,
+        "pairwise": _straw_pw_factory("mean"),
     },
     # ---- fixed window L = 7 (the setting of Proposition 1): nothing to tune; run separately, not in the default queue
     "KAD1-L7": {
