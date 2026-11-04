@@ -9,10 +9,6 @@ WHAT=${1:?usage: scripts/launch.sh <config.yaml | scenarios-znorm | scenarios-ra
 N=${2:-20}
 MAX=${KAD_MAX_CORES:-20}
 
-if ! command -v tmux >/dev/null 2>&1; then
-  echo "tmux not found. Install it (macOS: brew install tmux; Ubuntu: ask the sysadmin or use conda install -c conda-forge tmux)"
-  exit 1
-fi
 if (( N > MAX )); then echo "n_jobs $N exceeds the per-user limit KAD_MAX_CORES=$MAX"; exit 1; fi
 if pgrep -u "$USER" -f "experiments\.(engine\.run|scenarios\.run_all)" >/dev/null; then
   echo "A run is already active (one tier at a time: they share the $MAX cores):"
@@ -36,8 +32,21 @@ esac
 mkdir -p logs
 LOG=logs/${NAME}_$(date +%Y%m%d_%H%M%S).log
 ENV="export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1 MPLBACKEND=Agg PYTHONPATH=$PWD"
-tmux new-session -d -s "$NAME" "$ENV; source .venv/bin/activate; nice -n 10 $CMD 2>&1 | tee $LOG"
-echo "started: tmux session $NAME"
-echo "  log      : $LOG"
-echo "  watch    : tmux attach -t $NAME   (leave with Ctrl+B, then D)"
+if command -v tmux >/dev/null 2>&1; then
+  tmux new-session -d -s "$NAME" "$ENV; source .venv/bin/activate; nice -n 10 $CMD 2>&1 | tee $LOG"
+  echo "started: tmux session $NAME"
+  echo "  log      : $LOG"
+  echo "  watch    : tmux attach -t $NAME   (leave with Ctrl+B, then D)"
+  echo "  stop     : tmux attach -t $NAME, then Ctrl+C"
+else
+  # no tmux (e.g. turing): detached process group that survives logout
+  SETSID=$(command -v setsid || true)
+  $SETSID nohup bash -c "$ENV; source .venv/bin/activate; exec nice -n 10 $CMD" > "$LOG" 2>&1 < /dev/null &
+  PID=$!
+  echo "$PID" > "logs/${NAME}.pid"
+  echo "started: background process $PID (no tmux; survives logout)"
+  echo "  log      : $LOG"
+  echo "  watch    : tail -f $LOG   (Ctrl+C stops watching, not the run)"
+  echo "  stop     : kill -- -\$(cat logs/${NAME}.pid)   (whole process group, workers included)"
+fi
 echo "  progress : scripts/status.sh $WHAT"
