@@ -150,7 +150,7 @@ def build_battery(dataset, length, tuned_params=None, source=""):
             m.prop2 = p.get("kernel") == "equal" and p.get("support", "diamond") == "diamond"
         elif name in ("DTW", "ERP", "LCSS", "EDR"):
             m.L_eff = int(np.ceil(p.get("window", 0.0) * length))   # band half-width
-        elif name in TUNED_OPTIONAL:
+        elif name in ("StrawMed", "StrawMean"):
             m.L_eff = _kad_L(p["L"], length)                         # smoothing half-width
         out[name] = m
     for name, (reg, p, kad_p) in FIXED.items():
