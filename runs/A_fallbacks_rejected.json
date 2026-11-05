@@ -1,0 +1,23 @@
+{
+ "n_seeds_3": [
+  "StarLightCurves",
+  "HandOutlines",
+  "UWaveGestureLibraryAll",
+  "NonInvasiveFetalECGThorax1",
+  "NonInvasiveFetalECGThorax2",
+  "FordA",
+  "FordB",
+  "MixedShapesRegularTrain",
+  "EthanolLevel",
+  "ElectricDevices"
+ ],
+ "subsample_tuning": [
+  "NonInvasiveFetalECGThorax1",
+  "NonInvasiveFetalECGThorax2",
+  "FordA",
+  "FordB",
+  "ElectricDevices"
+ ],
+ "projected_days": 56.8,
+ "cap_days": 14.0
+}
