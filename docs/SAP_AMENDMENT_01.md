@@ -36,8 +36,8 @@ The rule "series with any missing value are dropped" stays in the code as a guar
 
 ## 3. Strawman baselines
 
-`Straw(A, B) = ED(smooth(A), smooth(B))`, with a centred moving window of 2L + 1 points (the same +/-L neighbourhood as KAD) and
-nearest-value padding at the ends:
+`Straw(A, B) = ED(smooth(A), smooth(B))`, with a centred moving window of 2L + 1 points (the same +/-L neighbourhood as KAD)
+that shrinks at the ends, exactly as MATLAB's `movmedian` / `movmean` by default (the editor's strawman):
 
 * **StrawMed**: rolling median (a Hampel-type pre-filter, robust to isolated spikes);
 * **StrawMean**: rolling mean.
@@ -133,4 +133,5 @@ was slow.
 | date | tier | what | why | effect |
 |---|---|---|---|---|
 | 2026-11-05 | before A | **TWE dropped; tiers A-D limited to m <= 1000** (longer datasets -> tier A-long) | timing pilot S2 projected tier A at 30,579 CPU-h = 83 days on 18 workers; after every section-8 fallback still 57 days (cap 14). TWE alone is ~71 % of the cost (about 10x slower per unit than the other elastic measures; without TWE: 24 days); m <= 1000 alone: 37 days; both: 10.5 days. Decided on cost only, before any tier-A result | one elastic baseline fewer (MSM, ERP, LCSS, EDR, DTW, cDTW-L remain); scope = UCR datasets with m <= 1000; the cap matches the 1000-point default of the original benchmark |
+| 2026-11-05 | A (first hour, tuning only) | StrawMed / StrawMean end handling: nearest-value padding -> shrinking window (MATLAB `movmedian` / `movmean` default) | the editor's pre-review defines the strawman with MATLAB's `movmedian`; with padding an outlier in the first or last L points is counted up to L + 1 times and can survive the median (Coffee replication: 94 % vs 100 % recovery) | the strawman is exactly the editor's; interior unchanged; strawman tuning in tier A redone, all other results unaffected |
 | | | | | |

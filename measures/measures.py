@@ -29,7 +29,7 @@ from __future__ import annotations
 import itertools
 
 import numpy as np
-from scipy.ndimage import median_filter, uniform_filter1d
+import pandas as pd
 
 from aeon.distances import (
     euclidean_pairwise_distance,
@@ -146,16 +146,17 @@ def _kad_pw_factory(p, fixed_L=None):
 # ============================================================
 
 def smooth(X, L, how):
-    """Centred moving median / mean over 2L + 1 points along each row of X (n, m), with
-    nearest-value padding at the ends. L = 0 returns X unchanged, so the strawman equals ED."""
+    """Centred moving median / mean over 2L + 1 points along each row of X (n, m); at the ends the window
+    shrinks to the points that exist, as MATLAB's movmedian / movmean do by default (the editor's
+    strawman, SAP amendment 01, section 3). L = 0 returns X unchanged, so the strawman equals ED."""
     X = np.asarray(X, dtype=np.float64)
     if L <= 0:
         return X
-    w = 2 * L + 1
+    r = pd.DataFrame(X.T).rolling(window=2 * L + 1, center=True, min_periods=1)
     if how == "median":
-        return median_filter(X, size=(1, w), mode="nearest")
+        return np.ascontiguousarray(r.median().to_numpy().T)
     if how == "mean":
-        return uniform_filter1d(X, size=w, axis=1, mode="nearest")
+        return np.ascontiguousarray(r.mean().to_numpy().T)
     raise ValueError(f"unknown smoother: {how!r}")
 
 

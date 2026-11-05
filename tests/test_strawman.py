@@ -43,6 +43,28 @@ def test_mean_attenuates_spike(L):
     assert d == pytest.approx(10.0 / np.sqrt(2 * L + 1), rel=1e-12)
 
 
+def _matlab_moving(x, k, f):
+    """Reference: MATLAB movmedian / movmean(x, k) with the default 'shrink' end handling."""
+    h = k // 2
+    return np.array([f(x[max(0, t - h): t + h + 1]) for t in range(len(x))])
+
+
+@pytest.mark.parametrize("L", [1, 2, 7])
+def test_matches_matlab_shrink(L):
+    X = rng.normal(size=(5, 40))
+    for how, f in (("median", np.median), ("mean", np.mean)):
+        ref = np.vstack([_matlab_moving(x, 2 * L + 1, f) for x in X])
+        assert np.allclose(smooth(X, L, how), ref, rtol=0, atol=1e-12)
+
+
+def test_median_removes_outlier_at_the_edge():
+    """With a shrinking window, an outlier in the first point is outvoted (1 of L + 1 points)."""
+    x = np.full((1, 30), 2.0)
+    y = x.copy()
+    y[0, 0] += 50.0
+    assert MEASURES["StrawMed"]["pairwise"](x, y, {"L": 2}, 30)[0, 0] == pytest.approx(0.0, abs=1e-12)
+
+
 def test_smoother_does_not_mix_rows():
     X = np.vstack([np.zeros(20), np.full(20, 5.0)])
     for how in ("median", "mean"):
