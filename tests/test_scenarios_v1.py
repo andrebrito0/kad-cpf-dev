@@ -29,7 +29,7 @@ def test_scenarios_match_v1(ds):
         pytest.skip(f"{ds}: margin B {meta_v1.loc[ds, 'B']} -> {meta_new.loc[ds, 'B']} (strawman window larger; "
                     f"expected, sampled positions differ)")
     new, v1 = pd.read_csv(NEW / "summary_per_dataset.csv"), pd.read_csv(V1 / "summary_per_dataset.csv")
-    v1 = v1[v1.dataset == ds]
+    v1 = v1[(v1.dataset == ds) & v1.measure.isin(set(new.measure))]   # TWE dropped (amendment 01, section 9)
     m = v1.merge(new[new.dataset == ds], on=["dataset", "measure", "metric"], how="left", suffixes=("_v1", "_new"))
     assert m.value_new.notna().all(), f"{ds}: v1 rows missing in the new run: {m[m.value_new.isna()].head()}"
     d = (m.value_v1 - m.value_new).abs()

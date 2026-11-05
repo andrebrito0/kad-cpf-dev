@@ -12,3 +12,5 @@ seed: 0
 work_target: 4.0e10
 # pre-registered fallbacks (SAP 8), written by experiments.engine.project --apply-fallbacks; absent = none
 fallback_file: runs/A_fallbacks.json
+# length cap (SAP amendment 01, section 9): series of at most 1000 points
+max_length: 1000

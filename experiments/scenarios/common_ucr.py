@@ -66,10 +66,10 @@ MAG = 6.0                  # spike size in units of sd(series)
 EPS_GRID = [0.0, 0.01, 0.02, 0.05, 0.10, 0.20]
 L_PROP2 = 7                # window of Proposition 2
 
-TUNED = ["KAD1", "KAD2", "DTW", "MSM", "TWE", "ERP", "LCSS", "EDR"]
+TUNED = ["KAD1", "KAD2", "DTW", "MSM", "ERP", "LCSS", "EDR"]
 # strawman baselines (SAP amendment 01): used when the benchmark source has them, so the paper's shipped results
 # (which do not) still run unchanged
-TUNED_OPTIONAL = ["StrawMed", "StrawMean"]
+TUNED_OPTIONAL = ["StrawMed", "StrawMean", "TWE"]   # TWE: v1 only (dropped in amendment 01)
 _P2 = {"L": L_PROP2, "kernel": "equal", "support": "diamond"}
 # name -> (registry name, params, KAD power p or None)
 FIXED = {

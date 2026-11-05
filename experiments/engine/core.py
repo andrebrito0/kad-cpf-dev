@@ -24,8 +24,9 @@ import numpy as np
 
 from config import DATA_DIR, ROOT
 
-# The 15 measures of the turing runs (SAP amendment 01, section 4).
-DEFAULT_MEASURES = ["ED", "Manhattan", "DTW", "cDTW-L", "MSM", "TWE", "ERP", "LCSS", "EDR",
+# The 14 measures of the turing runs (SAP amendment 01, sections 4 and 9).
+# TWE dropped before tier A on cost (SAP amendment 01, section 9)
+DEFAULT_MEASURES = ["ED", "Manhattan", "DTW", "cDTW-L", "MSM", "ERP", "LCSS", "EDR",
                     "KAD1", "KAD2", "StrawMed", "StrawMean", "KAD1-L7", "KAD2-L7"]
 
 # A measure tuned to L = 0 is its lock-step equivalent (used by the run checks).
@@ -54,6 +55,7 @@ class Config:
     subsample_n: int = 1000
     pilot_sample: dict = field(default_factory=dict)       # {dataset: k} -> only k tasks per (stage, measure)
     exclude: list = field(default_factory=list)
+    length_excluded: list = field(default_factory=list)   # datasets outside [min_length, max_length]
 
     @property
     def out_dir(self):
@@ -112,6 +114,11 @@ def load_config(path, require_exclude_file=True):
             raise SystemExit(f"exclude_file {f} does not exist yet (write it with experiments.engine.project --b-scope)")
     cfg.exclude = excl
     cfg.datasets = [d for d in cfg.datasets if d not in set(excl)]
+    if "max_length" in raw or "min_length" in raw:          # length cap (SAP amendment 01, section 9)
+        shp = json.loads((ROOT / "data" / "shapes_ucr128.json").read_text())
+        lo, hi = int(raw.get("min_length", 0)), int(raw.get("max_length", 10 ** 9))
+        cfg.length_excluded = [d for d in cfg.datasets if not lo <= shp[d]["length"] <= hi]
+        cfg.datasets = [d for d in cfg.datasets if d not in set(cfg.length_excluded)]
     from measures.measures import MEASURES
     bad = [m for m in cfg.measures if m not in MEASURES]
     if bad:

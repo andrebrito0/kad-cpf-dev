@@ -7,9 +7,9 @@ so every choice here is pre-specified; anything decided later goes to section 9 
 
 | | SAP (paper v1) | This amendment |
 |---|---|---|
-| Datasets | scope50 (size-capped, 50 datasets) | **scope128**: all 128 univariate datasets of the UCR 2018 archive |
+| Datasets | scope50 (size-capped, 50 datasets) | **scope128**: the 128 univariate datasets of the UCR 2018 archive; tiers A-D use those with series length **m <= 1000**, the longer ones form tier A-long (section 9) |
 | Data source | aeon `load_classification` (`.ts`, timeseriesclassification.com) | **official UCR 2018 archive** (`UCRArchive_2018.zip`, `.tsv`), adjusted versions for the 15 problem datasets |
-| Measures | 11 tuned + KAD1-L7, KAD2-L7 | + **StrawMed**, **StrawMean** (strawman baselines, section 3) |
+| Measures | 11 tuned + KAD1-L7, KAD2-L7 | + **StrawMed**, **StrawMean** (strawman baselines, section 3); **TWE dropped** (section 9) |
 | Contamination configurations | test / spike / mag 6 only | + both / spike / 6, test / burst / 6, test / spike / 3 |
 | Normalisation | z-normalised; raw as a supplement | z-normalised primary; **raw as a sensitivity analysis** (section 5) |
 | Machine | MacBook | turing (FCT-UNL, DM), **20 cores per user** |
@@ -51,7 +51,7 @@ KAD1 vs StrawMean on the relative accuracy drop, inside the Wilcoxon-Holm family
 
 ## 4. Measures and protocol (unchanged except as listed)
 
-15 measures: ED, Manhattan, DTW, cDTW-L, MSM, TWE, ERP, LCSS, EDR, KAD1, KAD2, StrawMed, StrawMean (tuned) and KAD1-L7,
+14 measures (TWE dropped, section 9): ED, Manhattan, DTW, cDTW-L, MSM, ERP, LCSS, EDR, KAD1, KAD2, StrawMed, StrawMean (tuned) and KAD1-L7,
 KAD2-L7 (fixed). Grids, tie rules, z-normalisation, contamination (spikes of mag x sd(series) on round(eps m) points),
 eps in {0, 0.05, 0.1, 0.2}, 5 seeds per eps, seed 0, tuning on the clean training split only: as in SAP sections 3.2-3.4.
 
@@ -71,6 +71,7 @@ Verified by gate 1 (chunked = unchunked on every measure) and gate 2 (scope50 ro
 | D | scenarios U1-U3 (Study C) on scope128, test split, tuned parameters from A | 1 day |
 | B | both / spike / 6; test / burst / 6; test / spike / 3; z-norm, evaluation only (A's tuning), **3 seeds**, on the B scope (section 8) | 7 days |
 | C | raw, test / spike / 6, on the datasets not already z-normalised in every series (`data/normalisation_ucr128.csv`, share < 1); own raw tuning; + raw scenarios on the same datasets | 5 days |
+| A-long | tier A's protocol on the datasets with m > 1000; supplementary, only if budget remains after C | outside the 30 days |
 | reserve | reruns, failures | 3 days |
 
 Order: S0 -> S2 -> A -> D -> B -> C. Tiers run one after another (they share the 20 cores). Within a tier, tasks are ordered
@@ -79,7 +80,7 @@ by decreasing dataset cost so the largest datasets start first.
 ## 6. Analysis
 
 As SAP 3.5-3.6 and 6, on scope128: primary outcome the relative accuracy drop (seeds averaged within a dataset), mean ranks,
-Wilcoxon signed-rank KAD1 vs every other measure with Holm correction (now 14 comparisons), CD diagrams, win/tie/loss, degradation
+Wilcoxon signed-rank KAD1 vs every other measure with Holm correction (now 13 comparisons), CD diagrams, win/tie/loss, degradation
 curves, run time. Tier B and C results are reported as separate tables, never pooled with A. Complete-case rule unchanged.
 Datasets run under a fallback (section 8) stay in the analysis and are marked in every table.
 
@@ -129,4 +130,5 @@ was slow.
 
 | date | tier | what | why | effect |
 |---|---|---|---|---|
+| 2026-11-05 | before A | **TWE dropped; tiers A-D limited to m <= 1000** (longer datasets -> tier A-long) | timing pilot S2 projected tier A at 30,579 CPU-h = 83 days on 18 workers; after every section-8 fallback still 57 days (cap 14). TWE alone is ~71 % of the cost (about 10x slower per unit than the other elastic measures; without TWE: 24 days); m <= 1000 alone: 37 days; both: 10.5 days. Decided on cost only, before any tier-A result | one elastic baseline fewer (MSM, ERP, LCSS, EDR, DTW, cDTW-L remain); scope = UCR datasets with m <= 1000; the cap matches the 1000-point default of the original benchmark |
 | | | | | |

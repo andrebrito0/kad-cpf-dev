@@ -29,6 +29,7 @@ if not RUN.exists():
 def test_matches_shipped(ds):
     new = pd.read_csv(RUN / f"{ds}.csv")
     old = pd.concat([pd.read_csv(d / f"{ds}.csv") for d in SHIPPED if (d / f"{ds}.csv").exists()])
+    old = old[old.measure.isin(set(new.measure))]                 # TWE dropped (SAP amendment 01, section 9)
     key = ["measure", "eps", "seed_rep"]
     m = old.merge(new, on=key, suffixes=("_old", "_new"), how="left", validate="one_to_one")
     assert m.test_acc_new.notna().all(), "measures / rows missing in the new run"
