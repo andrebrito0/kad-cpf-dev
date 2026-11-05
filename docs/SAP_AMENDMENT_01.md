@@ -97,8 +97,10 @@ Datasets run under a fallback (section 8) stay in the analysis and are marked in
    configuration the tiers use: z-norm test / both / burst / mag 3, and raw. Every row identical (`runs/S1/differential.txt`).
 2c. **Resume** (`scripts/launch.sh s1-resume`): S0 hard-killed once during tuning and once during evaluation, relaunched to
    the end; every row identical to the uninterrupted S0 run (`runs/S1/resume.txt`).
-2d. **Scenarios** (`pytest -m data tests/test_scenarios_v1.py`): U1-U3 on the S0 datasets reproduce v1 for the v1 measures,
-   except where a strawman window enlarges the boundary margin B (by design, section 3: B covers every measure's window).
+2d. **Scenarios** (`pytest -m data tests/test_scenarios_v1.py`): with v1's battery (v1 parameters) U1-U3 reproduce v1
+   exactly on the S0 datasets; with the new battery U1 and U2 are identical for the shared measures. U3 depends on the battery
+   by design (triplets filtered jointly over all measures; the margin B covers every measure's window), so adding the strawman
+   measures and dropping TWE changes U3's draws for every measure; U3 is recomputed for all measures in tier D.
 3. **Run integrity** (`python -m experiments.engine.checks`, after each tier): every dataset x measure x eps x seed present,
    no task errors, L = 0 sanity (a measure tuned to L = 0 has the accuracy of its lock-step equivalent; mismatches listed),
    manifest complete (commit, config, host, versions).
