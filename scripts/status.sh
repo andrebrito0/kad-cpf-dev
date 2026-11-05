@@ -14,4 +14,4 @@ case "$WHAT" in
 esac
 LAST=$(ls -t logs/${NAME}_*.log 2>/dev/null | head -1 || true)
 if [ -n "$LAST" ]; then echo; echo "== $LAST"; tail -5 "$LAST"; fi
-echo; echo "my CPU use now: $(ps -u "$USER" -o pcpu= | awk '{s+=$1} END {printf "%.0f%%", s}') (2000% = 20 cores)"
+echo; echo "my live CPU (5 s sample): $(LC_ALL=C top -b -n 2 -d 5 -u "$USER" | awk '/^top -/{n++} n==2 && $1 ~ /^[0-9]+$/ {s+=$9} END {printf "%.0f%%", s}') (2000% = 20 cores)"
