@@ -1,10 +1,10 @@
 """Figure fig:scenarios (Sections 6.1-6.3): the three scenarios by family of measures, one combined figure.
 
-    python -m paper.fig_scenarios_by_family [--out results/paper]      -> outlier_scenarios_by_family_v3.pdf
+    python -m paper.fig_scenarios_by_family [--out runs/paper]      -> outlier_scenarios_by_family_v3.pdf
 
 Rows: single-outlier growth (6.1), multiple point outliers (6.2), nearest-neighbour preservation (6.3); columns: (A) lock-step,
 (B) elastic and (C) threshold-based measures; KAD1 (L = 7) and tuned KAD1 are repeated in every column (KAD2 is not drawn).
-IQR band only for KAD1 (L = 7). Input: results/scenarios_znorm (compact summaries of the scenario runs).
+IQR band only for KAD1 (L = 7). Input: tier D's scenarios (paper/paths.py).
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from paper.figstyle import OUT, SC_DIR, STYLE2 as STYLE_V2, FAMILIES, WIDTH, ban
 
 # v3 palette: blue reserved for KAD, one Okabe-Ito-style hue per competitor, line styles and markers unchanged
 NEW_COLOURS = {"Manhattan": "#D55E00", "ED": "#C2559B", "DTW": "#333333", "cDTW-L7": "#00805a", "MSM": "#9a9a9a",
-               "TWE": "#E69F00", "ERP": "#882255", "LCSS": "#999933", "EDR": "#2e7d32"}
+               "ERP": "#882255", "LCSS": "#999933", "EDR": "#2e7d32", "StrawMed": "#E69F00", "StrawMean": "#b07c00"}
 STYLE2 = {m: (lab, NEW_COLOURS.get(m, c), ls, mk) for m, (lab, c, ls, mk) in STYLE_V2.items()}
 
 
@@ -36,7 +36,8 @@ def kw(m, n_markers=None, kad=False):
 KAD = ["KAD1-L7", "KAD1"]  # KAD2 (both versions) dropped from the plots
 
 BAND = ("KAD1-L7","KAD1")
-COLS = "ABC"
+COLS = "ABCDEFG"
+NF = len(FAMILIES)
 
 
 def load():
@@ -94,7 +95,7 @@ def add_legend(fig, n_rows, ncol_rows=None, bbox=(0.5, -0.005)):
         col += [(blank, "")] * (n_rows - len(col))
         handles += [h for h, _ in col]
         labels += [l for _, l in col]
-    leg = fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=bbox,
+    leg = fig.legend(handles, labels, loc="lower center", ncol=NF + 1, frameon=False, bbox_to_anchor=bbox,
                      columnspacing=2.2, handlelength=2.6, handletextpad=0.6, labelspacing=0.35)
     heads = {h for h, _ in cols}
     for t in leg.get_texts():
@@ -121,7 +122,7 @@ def add_strips(fig, axes, h=0.032, w=0.038, pad=0.0):
         fig.add_artist(Rectangle((bb.x0, bb.y1 + pad), bb.width, h, **kw_r))
         fig.text(bb.x0 + bb.width / 2, bb.y1 + pad + h / 2, f"({COLS[j]}) {fam}", ha="center", va="center", fontweight="bold")
     for i in range(3):
-        bb = axes[i, 2].get_position()
+        bb = axes[i, NF - 1].get_position()
         fig.add_artist(Rectangle((bb.x1 + pad, bb.y0), w, bb.height, **kw_r))
         fig.text(bb.x1 + pad + w / 2, bb.y0 + bb.height / 2, GRID_ROWS[i], rotation=270, ha="center", va="center",
                  fontweight="bold", fontsize=7)
@@ -129,9 +130,9 @@ def add_strips(fig, axes, h=0.032, w=0.038, pad=0.0):
 
 def main(out=OUT):
     data = load()
-    fig, axes = plt.subplots(3, 3, figsize=(WIDTH, 6.4), sharex="row", sharey=False, constrained_layout=False)
+    fig, axes = plt.subplots(3, NF, figsize=(WIDTH * NF / 3, 6.4), sharex="row", sharey=False, constrained_layout=False)
     for i in (1, 2):  # rows 2-3 keep a common y scale; row 1 has one scale per panel
-        for j in (1, 2):
+        for j in range(1, NF):
             axes[i, j].sharey(axes[i, 0])
             axes[i, j].tick_params(labelleft=True)  # repeat the y scale in every panel
     for j, (fam, members) in enumerate(FAMILIES):
@@ -141,7 +142,7 @@ def main(out=OUT):
             axes[i, j].tick_params(axis="y", labelleft=True, labelsize=6.5, pad=1.5)
     for i in range(3):
         axes[i, 0].set_ylabel(YLABS[i])
-        axes[i, 1].set_xlabel(XLABS[i])
+        axes[i, NF // 2].set_xlabel(XLABS[i])
     add_legend(fig, 6)
     fig.subplots_adjust(left=0.085, right=0.955, top=0.935, bottom=0.2, hspace=0.34, wspace=0.17)
     add_strips(fig, axes)
@@ -152,5 +153,5 @@ def main(out=OUT):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT), help="output folder (default results/paper)")
+    ap.add_argument("--out", default=str(OUT), help="output folder (default runs/paper)")
     main(Path(ap.parse_args().out))

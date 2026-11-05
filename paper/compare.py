@@ -1,15 +1,15 @@
 """Raw (not normalised) against z-normalised series: comparison of the two regimes.
 
-    python -m paper.compare [--out results/paper/normalisation]
+    python -m paper.compare [--out runs/paper/normalisation]
 
-Scenarios (13 measures, results/scenarios_*/compact) and 1-NN under contamination (13 measures, results/benchmark*),
-on all 50 datasets and on the datasets that are not already z-normalised (data/dataset_normalisation.csv).
+Scenarios (tier D, z-norm and raw) and 1-NN under contamination (tiers A and C), on the datasets that have both regimes
+(tier C runs raw only on the datasets not already z-normalised, data/normalisation_ucr128.csv; SAP amendment 01).
 For each outcome: the median across datasets per measure in both regimes, the paired Wilcoxon test of the two regimes across
 datasets (Holm over measures), the Spearman correlation of the orderings of the measures (by median), and KAD1 with L = 7
 against Manhattan, LCSS, EDR, MSM and DTW in each regime (wins-ties-losses and Holm-adjusted p; "verdict changes" marks a
 change of better / worse / not different at p < 0.05).
 
-Writes B_raw_vs_znorm_all50.md, B_raw_vs_znorm_notnormalised.md, the per-measure and KAD1-position CSVs and scatter plots.
+Writes B_raw_vs_znorm_notnormalised.md, the per-measure and KAD1-position CSVs and scatter plots.
 """
 from __future__ import annotations
 
@@ -24,16 +24,12 @@ import pandas as pd
 from scipy.stats import spearmanr, wilcoxon
 from statsmodels.stats.multitest import multipletests
 
-from config import ROOT, RESULTS_DIR
+from paper import paths as P
 from paper import section6_stats as S
 from paper.section6_stats import paired
 from paper.figstyle import STYLE2 as STYLE
 
-OUT = RESULTS_DIR / "paper" / "normalisation"
-BENCH_Z = RESULTS_DIR / "benchmark" / "scope50_test_spike_mag6"
-BENCH_R = RESULTS_DIR / "benchmark_raw"
-EXTRA_Z = RESULTS_DIR / "benchmark_L7"
-EXTRA_R = RESULTS_DIR / "benchmark_raw_L7"
+OUT = P.OUT / "normalisation"
 OTHERS = ["Manhattan", "LCSS", "EDR", "MSM", "DTW"]
 # outcome -> (label, higher_is_better)
 SC_OUT = {"u1_slope": ("U1 slope", False), "u1_rel16": ("U1 rel. dD at M=16", False),
@@ -135,17 +131,19 @@ def scatter(tag, diff_by_name, la, lb, keys):
 
 
 def part_B():
+    if P.RAW is None:
+        raise SystemExit(f"source {P.SOURCE!r} has no raw runs")
     OUT.mkdir(parents=True, exist_ok=True)
-    notn = pd.read_csv(ROOT / "data" / "dataset_normalisation.csv")
+    notn = pd.read_csv(P.NORMCHK)
     sub = pd.Index(notn[~notn.already_normalised].dataset)
-    z = S.Scenarios(RESULTS_DIR / "scenarios_znorm", "test", "znorm")
-    r = S.Scenarios(RESULTS_DIR / "scenarios_raw", "test", "raw")
-    nz, nr = S.OneNN(BENCH_Z, EXTRA_Z), S.OneNN(BENCH_R, EXTRA_R)
-    for tag, subset, note in (("B_raw_vs_znorm_all50", None, "All 50 datasets."),
-                              ("B_raw_vs_znorm_notnormalised", sub, f"The {len(sub)} datasets that are not already z-normalised: {', '.join(sub)}.")):
+    z = S.Scenarios(P.ZN["scen"], "test", "znorm")
+    r = S.Scenarios(P.RAW["scen"], "test", "raw")
+    nz, nr = S.OneNN(P.ZN["bench"]), S.OneNN(P.RAW["bench"])
+    k = len(S.SCEN)
+    for tag, subset, note in (("B_raw_vs_znorm_notnormalised", sub, f"The {len(sub)} datasets that are not already z-normalised."),):
         d1, p1 = compare(scen_tables(z), scen_tables(r), SC_OUT, "znorm", "raw", "KAD1-L7", subset)
         d2, p2 = compare(nn_tables(nz), nn_tables(nr), NN_OUT, "znorm", "raw", "KAD1-L7", subset)
-        write(tag, {"scenarios (13 measures)": (d1, p1), "1-NN benchmark (13 measures)": (d2, p2)}, "znorm", "raw",
+        write(tag, {f"scenarios ({k} measures)": (d1, p1), f"1-NN benchmark ({k} measures)": (d2, p2)}, "znorm", "raw",
               "Raw against z-normalised series, pairs / triplets from the test split. " + note)
         scatter(tag + "_scenarios", d1, "znorm", "raw", ["U1 slope", "U2 inflation 10%", "U3 AUC"])
         scatter(tag + "_1nn", d2, "znorm", "raw", ["1-NN clean accuracy", "1-NN rel. drop 10%", "1-NN rel. drop 20%"])
@@ -153,6 +151,6 @@ def part_B():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT), help="output folder (default results/paper/normalisation)")
+    ap.add_argument("--out", default=str(OUT), help="output folder (default runs/paper/normalisation)")
     OUT = Path(ap.parse_args().out)
     part_B()

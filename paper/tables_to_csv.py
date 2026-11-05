@@ -1,13 +1,13 @@
 """Write each table of section6_tables.tex as a CSV file (cell text with the LaTeX markup removed).
 
-    python -m paper.tables_to_csv [--src results/paper/section6_tables.tex] [--out results/paper]
+    python -m paper.tables_to_csv [--src runs/paper/section6_tables.tex] [--out runs/paper]
 """
 import argparse
 import csv
 import re
 from pathlib import Path
 
-from config import RESULTS_DIR
+from paper.paths import OUT
 
 
 def strip_texttt(s):
@@ -30,8 +30,8 @@ def clean(c):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=str(RESULTS_DIR / "paper" / "section6_tables.tex"))
-    ap.add_argument("--out", default=str(RESULTS_DIR / "paper"))
+    ap.add_argument("--src", default=str(OUT / "section6_tables.tex"))
+    ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args()
     text = Path(a.src).read_text()
     for m in re.finditer(r"\\begin\{(table\*?)\}.*?\\end\{\1\}", text, re.S):

@@ -1,15 +1,14 @@
-"""Tables and figure of the Supplementary Material (Online Resource 1), from the shipped results.
+"""Tables and figure of the Supplementary Material (Online Resource 1).
 
-    python -m paper.supplement_tables [--out results/paper/supplement]
+    python -m paper.supplement_tables [--out runs/paper/supplement]
 
 Writes <out>/tables/*.tex (the files that supplementary.tex inputs) and <out>/figures/slope_ratio_vs_length.pdf.
-Inputs (all in the repository):
-  results/scenarios_znorm, results/scenarios_raw          compact summaries of the scenario runs
-  results/benchmark/scope50_test_spike_mag6, results/benchmark_raw     1-NN benchmark with the tuned KAD (only L tuned, equal kernel, diamond support)
-  results/benchmark_L7, results/benchmark_raw_L7          KAD1 and KAD2 with L = 7
-  results/paper/normalisation                              raw against z-normalised (paper/compare.py)
-  results/supplement_inputs/A_test_vs_pooled_*.csv        test-split against pooled sampling; the pooled run is not shipped
-  data/shapes.json, data/dataset_normalisation.csv        series lengths and sizes, normalisation of the archive
+Inputs (paper/paths.py; SAP amendment 01):
+  tier D scenarios (z-norm, raw), tier A and C 1-NN results (all measures incl. the L = 7 versions in the same files)
+  runs/paper/normalisation                     raw against z-normalised (paper/compare.py)
+  runs/supplement_inputs/A_test_vs_pooled_*    test-split against pooled sampling: optional, skipped when absent
+  data/shapes_ucr128.json, data/normalisation_ucr128.csv    series lengths and sizes, normalisation of the archive
+Counts in the captions ($50$ datasets, $13$ / $12$ measures in v1) are replaced by the actual numbers when a table is written.
 """
 from __future__ import annotations
 
@@ -24,36 +23,43 @@ import matplotlib.pyplot as plt
 import argparse
 from pathlib import Path
 
-from config import ROOT, RESULTS_DIR
+from config import ROOT
 from experiments.benchmark import analyse
+from paper import paths as P
 from paper import section6_stats as S
 from paper.section6_stats import SCEN, NN, med_iqr
 
-TAB = RESULTS_DIR / "paper" / "supplement" / "tables"
-FIG = RESULTS_DIR / "paper" / "supplement" / "figures"
-ZN = dict(scen=RESULTS_DIR / "scenarios_znorm",
-          bench=RESULTS_DIR / "benchmark" / "scope50_test_spike_mag6",
-          extra=RESULTS_DIR / "benchmark_L7", norm="znorm")
-RAW = dict(scen=RESULTS_DIR / "scenarios_raw",
-           bench=RESULTS_DIR / "benchmark_raw",
-           extra=RESULTS_DIR / "benchmark_raw_L7", norm="raw")
-NORM_CMP = RESULTS_DIR / "paper" / "normalisation"
-SAMPLING_CMP = RESULTS_DIR / "supplement_inputs"
-SHAPES = ROOT / "data" / "shapes.json"
-NORMCHK = ROOT / "data" / "dataset_normalisation.csv"
+TAB = P.OUT / "supplement" / "tables"
+FIG = P.OUT / "supplement" / "figures"
+ZN = dict(P.ZN, extra=None)
+RAW = dict(P.RAW, extra=None) if P.RAW is not None else None
+NORM_CMP = P.OUT / "normalisation"
+SAMPLING_CMP = P.SAMPLING_CMP
+SHAPES = P.SHAPES
+NORMCHK = P.NORMCHK
+N_DS = 50          # set in main() from the data
+N_M = len(SCEN)
 
 SIMULATED = {"BME", "CBF", "ShapeletSim", "SmoothSubspace", "SyntheticControl", "UMD"}
 SC_ORDER, NN_ORDER = list(SCEN), list(NN)
 SHORT = {"KAD1-L7": r"$K_1^{7}$", "KAD2-L7": r"$K_2^{7}$", "KAD1": r"$K_1^{\ast}$", "KAD2": r"$K_2^{\ast}$",
          "Manhattan": "Man.", "ED": "ED", "DTW": "DTW", "cDTW-L7": "cDTW", "cDTW-L": "cDTW", "MSM": "MSM",
-         "TWE": "TWE", "ERP": "ERP", "LCSS": "LCSS", "EDR": "EDR"}
+         "ERP": "ERP", "LCSS": "LCSS", "EDR": "EDR", "StrawMed": "SMed", "StrawMean": "SMean"}
 KERN = {"equal": "E", "linear": "Lin", "gaussian": "G"}
 REF = "KAD1-L7"
 
 
 # ------------------------------------------------------------------ helpers
 
+def scen_file(name):
+    """A file of the z-norm scenarios run: in its agg/ folder (runs/), or at the top (v1 layout)."""
+    f = ZN["scen"] / "agg" / name
+    return f if f.exists() else ZN["scen"] / name
+
+
 def write(name, text):
+    # v1 captions name 50 datasets and 13 / 12 measures: put in the actual counts
+    text = text.replace("$50$", f"${N_DS}$").replace("$13$", f"${N_M}$").replace("$12$", f"${N_M - 1}$")
     TAB.mkdir(parents=True, exist_ok=True)
     (TAB / name).write_text(text + "\n")
     print("wrote", TAB / name)
@@ -144,7 +150,7 @@ def t_slope_theory(sc):
     obs1, obs2 = sc.slope["KAD1-L7"], sc.slope["KAD2-L7"]
     r1, r2 = sc.ratio["KAD1-L7"], sc.ratio["KAD2-L7"]
     th1, th2 = obs1 / r1, obs2 / r2
-    leff = pd.read_csv(ZN["scen"] / "u1_obs_vs_pred.csv").query("measure == 'KAD1-L7'").set_index("dataset").L_eff
+    leff = pd.read_csv(scen_file("u1_obs_vs_pred.csv")).query("measure == 'KAD1-L7'").set_index("dataset").L_eff
     rows = []
     for ds in by_name(sc.slope.index):
         rows.append([ds, str(int(leff[ds])), num(th1[ds], 3), num(obs1[ds], 3), num(r1[ds], 2),
@@ -183,7 +189,7 @@ def t_datasets(sc):
     shapes = json.loads(SHAPES.read_text())
     norm = pd.read_csv(NORMCHK).set_index("dataset").already_normalised
     meta = sc.meta.set_index("dataset")
-    leff = pd.read_csv(ZN["scen"] / "u1_obs_vs_pred.csv").query("measure == 'KAD1-L7'").set_index("dataset").L_eff
+    leff = pd.read_csv(scen_file("u1_obs_vs_pred.csv")).query("measure == 'KAD1-L7'").set_index("dataset").L_eff
     rows = []
     for ds in by_name(meta.index):
         s = shapes[ds]
@@ -191,7 +197,8 @@ def t_datasets(sc):
                      str(s["length"]), str(int(meta.loc[ds, "n_classes"])), str(int(leff[ds])),
                      "yes" if bool(norm[ds]) else "no", str(int(meta.loc[ds, "draws"]))])
     write("S_datasets.tex", longtable(
-        r"The $50$ UCR datasets \citep{Dau2019}. Train, Test: number of series in each split; $m$: series length; "
+        r"The $50$ UCR datasets \citep{Dau2019} (series length $m \le 1000$; adjusted versions for the variable-length and "
+        r"missing-value datasets). Train, Test: number of series in each split; $m$: series length; "
         r"Classes: number of classes; $L$: window of \texttt{KAD$_1$} and \texttt{KAD$_2$} in the $L=7$ setting "
         r"(capped at $\lfloor m/4\rfloor$); z-norm.: series distributed already z-normalised (every series with "
         r"$|\text{mean}|<0.01$ and $|\text{sd}-1|<0.01$, sample sd); Draws: triplets drawn to obtain $40$ that every measure "
@@ -201,7 +208,7 @@ def t_datasets(sc):
 
 
 def t_params(names):
-    meas = ["KAD1", "KAD2", "DTW", "cDTW-L", "MSM", "TWE", "ERP", "LCSS", "EDR"]
+    meas = ["KAD1", "KAD2", "DTW", "cDTW-L", "MSM", "ERP", "LCSS", "EDR", "StrawMed", "StrawMean"]
     P = bench_params(ZN["bench"], names, meas)
 
     def kad(ds, m):
@@ -222,15 +229,17 @@ def t_params(names):
     for ds in by_name(names):
         p = {m: P.loc[(ds, m), "params"] for m in meas[2:]}
         rows.append([ds, g(p["DTW"]["window"]), str(p["cDTW-L"]["L"]), g(p["MSM"]["c"]),
-                     f"{g(p['TWE']['nu'])}, {g(p['TWE']['lmbda'])}", f"{g(p['ERP']['g'])}, {g(p['ERP']['window'])}",
-                     f"{g(p['LCSS']['epsilon'])}, {g(p['LCSS']['window'])}", f"{g(p['EDR']['epsilon'])}, {g(p['EDR']['window'])}"])
+                     f"{g(p['ERP']['g'])}, {g(p['ERP']['window'])}",
+                     f"{g(p['LCSS']['epsilon'])}, {g(p['LCSS']['window'])}", f"{g(p['EDR']['epsilon'])}, {g(p['EDR']['window'])}",
+                     str(p["StrawMed"]["L"]), str(p["StrawMean"]["L"])])
     write("S_params_baselines.tex", longtable(
         r"Parameters of the tuned baselines selected by leave-one-out 1-NN accuracy on the clean training split "
         r"(z-normalised). \texttt{DTW}: window as a fraction of $m$; \texttt{cDTW}: Sakoe--Chiba band $\pm L$ points; "
-        r"\texttt{MSM}: $c$; \texttt{TWE}: $\nu$, $\lambda$; \texttt{ERP}: $g$, window; \texttt{LCSS} and \texttt{EDR}: "
-        r"$\varepsilon$ (tolerance $\tau$), window. The grids are in Table~\ref{tab:S-grids}.",
-        "tab:S-params-baselines", "lrrrrrrr",
-        ["Dataset", "DTW", "cDTW", "MSM", "TWE", "ERP", "LCSS", "EDR"], rows))
+        r"\texttt{MSM}: $c$; \texttt{ERP}: $g$, window; \texttt{LCSS} and \texttt{EDR}: "
+        r"$\varepsilon$ (tolerance $\tau$), window; \texttt{Straw-med}, \texttt{Straw-mean}: smoothing half-width $L$ "
+        r"(window $2L+1$). The grids are in Table~\ref{tab:S-grids}.",
+        "tab:S-params-baselines", "lrrrrrrrr",
+        ["Dataset", "DTW", "cDTW", "MSM", "ERP", "LCSS", "EDR", "Straw-med", "Straw-mean"], rows))
 
     rows = []
     for m in meas:
@@ -309,8 +318,12 @@ def cmp_tables(csv, a, b, la, lb, label, caption, measure_key):
                                           r"Smallest $p_{\mathrm{Holm}}$"], rows, size=r"\footnotesize", pad="4pt")
 
 
-def t_robustness(sc_raw, acc_raw, drop_raw):
-    A = SAMPLING_CMP / "A_test_vs_pooled_scenarios, znorm (13 measures, 50 datasets)_measures.csv"
+def t_sampling():
+    """Test-split against pooled sampling: only when that comparison was run (optional input)."""
+    A = SAMPLING_CMP / f"A_test_vs_pooled_scenarios, znorm ({N_M} measures, {N_DS} datasets)_measures.csv"
+    if not A.exists():
+        print("skipped S_sampling*.tex (no", A, ")")
+        return
     write("S_sampling.tex", cmp_tables(
         A, "median_test", "median_pooled", "Test", "Pooled", "tab:S-sampling",
         r"Pairs and triplets drawn from the test split against draws from the pooled training and test splits "
@@ -328,9 +341,12 @@ def t_robustness(sc_raw, acc_raw, drop_raw):
         "tab:S-sampling-medians", "lrrr", ["Measure", "Slope", r"Inflation, $\varepsilon=10\%$", "AUC"], rows,
         size=r"\footnotesize", pad="4pt"))
 
-    for tag, lab in (("all50", "all $50$ datasets"), ("notnormalised", "the $8$ datasets not distributed z-normalised")):
-        parts = [NORM_CMP / f"B_raw_vs_znorm_{tag}_scenarios (13 measures)_measures.csv",
-                 NORM_CMP / f"B_raw_vs_znorm_{tag}_1-NN benchmark (13 measures)_measures.csv"]
+
+def t_robustness(sc_raw, acc_raw, drop_raw):
+    n_raw = len(sc_raw.names)
+    for tag, lab in (("notnormalised", f"the ${n_raw}$ datasets not distributed z-normalised"),):
+        parts = [NORM_CMP / f"B_raw_vs_znorm_{tag}_scenarios ({N_M} measures)_measures.csv",
+                 NORM_CMP / f"B_raw_vs_znorm_{tag}_1-NN benchmark ({N_M} measures)_measures.csv"]
         tmp = TAB / f"_tmp_{tag}.csv"
         TAB.mkdir(parents=True, exist_ok=True)
         pd.concat([pd.read_csv(p) for p in parts]).to_csv(tmp, index=False)
@@ -344,7 +360,7 @@ def t_robustness(sc_raw, acc_raw, drop_raw):
     for m in SC_ORDER:
         rows.append([SCEN[m], med_iqr(sc_raw.slope[m]), med_iqr(at(sc_raw.infl, .1)[m]), med_iqr(sc_raw.auc["joint"][m])])
     write("S_raw_scenarios.tex", table(
-        r"The three scenarios on raw (not normalised) series, $50$ datasets, test split: slope of the single-outlier response, "
+        rf"The three scenarios on raw (not normalised) series, ${n_raw}$ datasets not distributed z-normalised, test split: slope of the single-outlier response, "
         r"relative inflation at $\varepsilon=10\%$, and preservation AUC (joint filter). Median [IQR] across datasets. "
         r"Outlier magnitudes are in standard deviations of each raw series.",
         "tab:S-raw-scenarios", "lrrr", ["Measure", "Slope", r"Inflation, $\varepsilon=10\%$", "AUC"], rows,
@@ -361,7 +377,7 @@ def t_robustness(sc_raw, acc_raw, drop_raw):
         rows.append([NN[m], *cells])
         rows.append(["", *tests])
     write("S_raw_1nn.tex", table(
-        r"1-NN classification on raw (not normalised) series, $50$ datasets, parameters tuned on the raw training split "
+        rf"1-NN classification on raw (not normalised) series, ${n_raw}$ datasets not distributed z-normalised, parameters tuned on the raw training split "
         r"(absolute-scale grids multiplied by the training set's median per-series sd). First line of each measure: mean clean "
         r"accuracy and mean relative drop (\%); second line: \texttt{KAD$_1$} ($L=7$) against that measure, $a$--$b$--$c$ "
         r"($p_{\mathrm{Holm}}$), as in Table~\ref{M-tab:ucr-kad1-tests}.",
@@ -404,13 +420,13 @@ def t_per_dataset(sc, acc, drop):
 
 # ------------------------------------------------------------------ main
 
-def main(out=RESULTS_DIR / "paper" / "supplement"):
-    global TAB, FIG
+def main(out=P.OUT / "supplement"):
+    global TAB, FIG, N_DS
     TAB, FIG = Path(out) / "tables", Path(out) / "figures"
     sc = S.Scenarios(ZN["scen"], norm=ZN["norm"])
     nn = S.OneNN(ZN["bench"], ZN["extra"])
     names = sc.names
-    assert len(names) == 50, len(names)
+    N_DS = len(names)
 
     t_slope_theory(sc)
     t_datasets(sc)
@@ -420,6 +436,10 @@ def main(out=RESULTS_DIR / "paper" / "supplement"):
     t_permeasure(sc)
     t_per_dataset(sc, nn.acc, nn.drop)
 
+    t_sampling()
+    if RAW is None:
+        print(f"source {P.SOURCE!r} has no raw runs: raw tables skipped")
+        return
     sc_raw = S.Scenarios(RAW["scen"], norm=RAW["norm"])
     nn_raw = S.OneNN(RAW["bench"], RAW["extra"])
     t_robustness(sc_raw, nn_raw.acc, nn_raw.drop)
@@ -427,5 +447,5 @@ def main(out=RESULTS_DIR / "paper" / "supplement"):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(RESULTS_DIR / "paper" / "supplement"), help="output folder")
+    ap.add_argument("--out", default=str(P.OUT / "supplement"), help="output folder")
     main(Path(ap.parse_args().out))

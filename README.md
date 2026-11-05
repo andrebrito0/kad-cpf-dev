@@ -68,8 +68,10 @@ pytest -m data tests/test_reproduction.py                         # gate 2: matc
 
 ## 5. Paper scripts
 
-`paper/` holds the scripts that built the v1 tables and figures. They still read the v1 layout (`results/benchmark/...`) and
-are to be pointed at `runs/` once tier A is done.
+`paper/` builds the tables, figures and quoted numbers of Section 6 and the supplement from the tier outputs in `runs/`
+(sources in `paper/paths.py`; outputs in `runs/paper/`). 14 measures (TWE dropped, StrawMed / StrawMean added). Before the
+tiers are done, run them on the gate run with `KAD_PAPER_SOURCE=S0` (outputs in `runs/paper_S0/`). Claims marked "v1" in
+`section6_numbers.md` come from the v1 manuscript and are rewritten with the revised text.
 
 ## 6. Data
 

@@ -1,8 +1,9 @@
 """Per-dataset values and tests behind the Section 6 tables and figures.
 
 Shared by section6_tables.py (tables, numbers) and section6_figures.py. Everything is computed
-on 13 measures: KAD1 and KAD2 in the L = 7 setting (Proposition 1) and in the tuned setting, and
-nine baselines. Holm corrections are over these 13 only. Datasets are the unit of analysis.
+on 14 measures (SAP amendment 01): KAD1 and KAD2 in the L = 7 setting (Proposition 1) and in the tuned
+setting, eight baselines (TWE dropped) and the two strawman baselines StrawMed / StrawMean. Holm
+corrections are over these measures only. Datasets are the unit of analysis.
 
 ``Scenarios`` reads either the per-pair outputs of a scenarios run (``<dir>/per_dataset``) or, when
 those are not available, the compact per-dataset values written by ``paper/export_compact.py``
@@ -18,7 +19,7 @@ import pandas as pd
 from scipy.stats import friedmanchisquare, wilcoxon
 from statsmodels.stats.multitest import multipletests
 
-from config import ROOT, RESULTS_DIR                      # noqa: E402,F401
+from config import ROOT                                   # noqa: E402,F401
 from experiments.scenarios import common_ucr as cu        # noqa: E402
 from experiments.scenarios import aggregate               # noqa: E402
 from experiments.scenarios.s61_single_outlier import fit_slopes    # noqa: E402
@@ -29,16 +30,18 @@ SCEN = {
     "KAD1-L7": r"\texttt{KAD$_1$} ($L{=}7$)", "KAD2-L7": r"\texttt{KAD$_2$} ($L{=}7$)",
     "KAD1": r"\texttt{KAD$_1$} (tuned)", "KAD2": r"\texttt{KAD$_2$} (tuned)",
     "Manhattan": r"Manhattan ($L_1$)", "ED": r"\texttt{ED}", "DTW": r"\texttt{DTW}",
-    "cDTW-L7": r"\texttt{cDTW}", "MSM": r"\texttt{MSM}", "TWE": r"\texttt{TWE}",
-    "ERP": r"\texttt{ERP}", "LCSS": r"\texttt{LCSS}", "EDR": r"\texttt{EDR}"}
-# 1-NN benchmark (Table 6): KAD with L = 7 and tuned, cDTW = cDTW-L; 13 measures. The two L = 7 versions come from an
-# extra benchmark run (results/benchmark_L7, results/benchmark_raw_L7), the others from the main benchmark.
+    "cDTW-L7": r"\texttt{cDTW}", "MSM": r"\texttt{MSM}",
+    "ERP": r"\texttt{ERP}", "LCSS": r"\texttt{LCSS}", "EDR": r"\texttt{EDR}",
+    "StrawMed": r"\texttt{Straw-med}", "StrawMean": r"\texttt{Straw-mean}"}
+# 1-NN benchmark (Table 6): KAD with L = 7 and tuned, cDTW = cDTW-L; 14 measures, all in the same result files of a tier.
 NN = {
     "KAD1-L7": r"\texttt{KAD$_1$} ($L{=}7$)", "KAD2-L7": r"\texttt{KAD$_2$} ($L{=}7$)",
     "KAD1": r"\texttt{KAD$_1$} (tuned)", "KAD2": r"\texttt{KAD$_2$} (tuned)",
     "Manhattan": r"Manhattan ($L_1$)", "ED": r"\texttt{ED}", "DTW": r"\texttt{DTW}",
-    "cDTW-L": r"\texttt{cDTW}", "MSM": r"\texttt{MSM}", "TWE": r"\texttt{TWE}",
-    "ERP": r"\texttt{ERP}", "LCSS": r"\texttt{LCSS}", "EDR": r"\texttt{EDR}"}
+    "cDTW-L": r"\texttt{cDTW}", "MSM": r"\texttt{MSM}",
+    "ERP": r"\texttt{ERP}", "LCSS": r"\texttt{LCSS}", "EDR": r"\texttt{EDR}",
+    "StrawMed": r"\texttt{Straw-med}", "StrawMean": r"\texttt{Straw-mean}"}
+STRAW = ["StrawMed", "StrawMean"]
 EPS3 = (0.05, 0.10, 0.20)
 THEORY = {"KAD1-L7": (7 * 2 + 1) / 8 ** 2, "KAD2-L7": np.sqrt(15 / 64), "Manhattan": 1.0, "ED": 1.0}
 
@@ -94,7 +97,7 @@ analyse_trapz = getattr(np, "trapezoid", None) or np.trapz
 # ------------------------------------------------------------------ scenario values
 
 class Scenarios:
-    """Per-dataset values for the 13 scenario measures of one regime."""
+    """Per-dataset values for the scenario measures (SCEN) of one regime."""
 
     def __init__(self, scen_dir, sample="test", norm="znorm", agg="agg"):
         self.dir = Path(scen_dir)
@@ -199,7 +202,7 @@ class Scenarios:
 # ---------------------------------------------------------------------- 1-NN (Table 6)
 
 class OneNN:
-    """Clean accuracy and relative drop of the 13 measures from a benchmark folder (+ the extra L = 7 run)."""
+    """Clean accuracy and relative drop of the measures in NN from a result folder (extra_dir: a separate L = 7 run, v1 only)."""
 
     def __init__(self, results_dir, extra_dir=None):
         df, raw = analyse.load_results(results_dir)

@@ -1,6 +1,6 @@
 """Seed-to-seed variation of the 1-NN accuracy drop of KAD1 (L = 7) (analysis of shipped results only, no new runs).
 
-    python -m paper.seed_variation [--out results/paper/kad1_seed_variation.csv]
+    python -m paper.seed_variation [--out runs/paper/kad1_seed_variation.csv]
 
 For each contamination level eps in {5, 10, 20}% and each of the 5 contamination replicates ("seeds"):
 the relative accuracy drop (acc_0 - acc_eps) / acc_0 of every dataset, its median and mean over the 50 datasets, and the
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import RESULTS_DIR
+from paper.paths import OUT, ZN
 
 MEASURE = "KAD1-L7"
 EPS = (0.05, 0.10, 0.20)
@@ -22,8 +22,8 @@ EPS = (0.05, 0.10, 0.20)
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=str(RESULTS_DIR / "benchmark_L7"))
-    ap.add_argument("--out", default=str(RESULTS_DIR / "paper" / "kad1_seed_variation.csv"))
+    ap.add_argument("--src", default=str(ZN["bench"]))
+    ap.add_argument("--out", default=str(OUT / "kad1_seed_variation.csv"))
     a = ap.parse_args()
     d = pd.concat([pd.read_csv(f, usecols=["dataset", "measure", "eps", "seed_rep", "test_acc"], float_precision="round_trip")
                    for f in sorted(glob.glob(str(Path(a.src) / "*.csv")))])

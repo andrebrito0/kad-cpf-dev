@@ -6,11 +6,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from config import RESULTS_DIR
+from paper.paths import OUT, ZN
 from paper.section6_stats import SCEN
 
-OUT = RESULTS_DIR / "paper"
-SC_DIR = RESULTS_DIR / "scenarios_znorm"
+SC_DIR = ZN["scen"]
 
 
 def band_stats(per_ds):
@@ -27,10 +26,11 @@ STYLE2 = {   # name -> (label, colour, linestyle, marker)
     "KAD2-L7": ("KAD$_2$ ($L$=7)", "#a63603", "-", "s"), "KAD2": ("KAD$_2$ (tuned)", "#fd8d3c", "--", "s"),
     "Manhattan": ("Manhattan", "#e7298a", "-", "^"), "ED": ("ED", "#6a3d9a", ":", "v"),
     "DTW": ("DTW", "#525252", "-", "D"), "cDTW-L7": ("cDTW", "#7b3294", "-.", "d"), "MSM": ("MSM", "#8c8c8c", "--", "P"),
-    "TWE": ("TWE", "#a6761d", ":", "X"), "ERP": ("ERP", "#800000", "-.", "h"),
-    "LCSS": ("LCSS", "#CC79A7", "-", "*"), "EDR": ("EDR", "#66a61e", "--", "p")}
-FAMILIES = [("Lock-step", ["Manhattan", "ED"]), ("Elastic", ["DTW", "cDTW-L7", "MSM", "TWE", "ERP"]),
-            ("Threshold-based", ["LCSS", "EDR"])]
+    "ERP": ("ERP", "#800000", "-.", "h"),
+    "LCSS": ("LCSS", "#CC79A7", "-", "*"), "EDR": ("EDR", "#66a61e", "--", "p"),
+    "StrawMed": ("Straw-med", "#a6761d", "-", "X"), "StrawMean": ("Straw-mean", "#d9a400", ":", "x")}
+FAMILIES = [("Lock-step", ["Manhattan", "ED"]), ("Elastic", ["DTW", "cDTW-L7", "MSM", "ERP"]),
+            ("Threshold-based", ["LCSS", "EDR"]), ("Smoothing (strawman)", ["StrawMed", "StrawMean"])]
 KAD = ["KAD1-L7", "KAD1", "KAD2-L7", "KAD2"]
 BAND = ("KAD1-L7", "KAD2-L7")
 WIDTH = 6.9

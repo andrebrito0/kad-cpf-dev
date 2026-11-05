@@ -1,6 +1,6 @@
 """Figure fig:probes_example (Section 6): the three scenarios on one GunPoint pair / triplet of the test split.
 
-    python -m paper.fig_scenario_examples [--out results/paper]       -> outlier_probes_example_v2.pdf
+    python -m paper.fig_scenario_examples [--out runs/paper]       -> outlier_probes_example_v2.pdf
 
 Needs the UCR data (data/README.md): the series are taken from the GunPoint test split.
 """
@@ -90,5 +90,5 @@ def main(out=OUT):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT), help="output folder (default results/paper)")
+    ap.add_argument("--out", default=str(OUT), help="output folder (default runs/paper)")
     main(Path(ap.parse_args().out))

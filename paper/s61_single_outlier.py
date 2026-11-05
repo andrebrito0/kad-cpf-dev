@@ -33,8 +33,8 @@ def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
     add("6.1", "median slope KAD1 (L7), KAD2 (L7)", f"{fmt(s[k1].median())}, {fmt(s[k2].median())}")
     add("6.1", "median slope KAD1 / KAD2 (tuned), extra", f"{fmt(s['KAD1'].median())}, {fmt(s['KAD2'].median())}")
     p1 = paired(s, k1, False)
-    add("6.1", "KAD1 slope smaller than ED on N of 50", f"{p1.loc['ED', 'wins']}")
-    base = ["Manhattan", "DTW", "cDTW-L7", "MSM", "TWE", "ERP"]
+    add("6.1", f"KAD1 slope smaller than ED on N of {len(s)}", f"{p1.loc['ED', 'wins']}")
+    base = ["Manhattan", "DTW", "cDTW-L7", "MSM", "ERP"]
     add("6.1", "KAD1 slope smaller than every other lock-step/elastic baseline: min wins, max p_Holm",
         f"{p1.loc[base, 'wins'].min()}, p={p_fmt(p1.loc[base, 'p_holm'].max())}")
     p2 = paired(s, k2, False)
@@ -43,7 +43,7 @@ def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
     add("6.1", "KAD1 vs KAD2 slope, p_Holm", f"{p_fmt(p1.loc[k2, 'p_holm'])} (wins {p1.loc[k2, 'wins']}, losses {p1.loc[k2, 'losses']})")
     r16 = sc.rel[16].median()
     add("6.1", "median relative inflation at M=16: KAD1, Manhattan, ERP", f"{fmt(r16[k1])}, {fmt(r16['Manhattan'])}, {fmt(r16['ERP'])}")
-    add("6.1", "median relative inflation at M=16: TWE, MSM", f"TWE {fmt(r16['TWE'])}, MSM {fmt(r16['MSM'])}")
+    add("6.1", "median relative inflation at M=16: MSM, StrawMed, StrawMean", f"MSM {fmt(r16['MSM'])}, StrawMed {fmt(r16['StrawMed'])}, StrawMean {fmt(r16['StrawMean'])}")
     add("6.1", "median relative inflation at M=16: ED, DTW, cDTW", f"ED {fmt(r16['ED'])}, DTW {fmt(r16['DTW'])}, cDTW {fmt(r16['cDTW-L7'])}")
     for m, name, dr in ((k1, "KAD1", "median 1.32, range 1.00-2.03"), (k2, "KAD2", "median 0.63, range 0.25-0.99")):
         r = sc.ratio[m].dropna()
@@ -52,10 +52,13 @@ def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
     r1, r2 = sc.ratio[k1], sc.ratio[k2]
     add("6.1", "KAD1 observed >= predicted in every dataset / KAD2 observed <= predicted in every dataset",
         f"{(r1 >= 1 - 1e-9).sum()} of {r1.notna().sum()} / {(r2 <= 1 + 1e-9).sum()} of {r2.notna().sum()}")
-    for ds_list, claim, dr in ((["Wine", "Meat", "Adiac"], "smooth datasets Wine, Meat, Adiac: ratios KAD1 / KAD2", "1.00-1.02 / 0.98-0.99"),
-                               (["ShapeletSim", "WordSynonyms", "ToeSegmentation2"], "rough datasets ShapeletSim, WordSynonyms, ToeSegmentation2: ratios KAD1 / KAD2", "(furthest)")):
+    for ds_list, claim, dr in ((["Wine", "Meat", "Adiac"], "(v1) smooth datasets Wine, Meat, Adiac: ratios KAD1 / KAD2", "1.00-1.02 / 0.98-0.99"),
+                               (["ShapeletSim", "WordSynonyms", "ToeSegmentation2"], "(v1) rough datasets ShapeletSim, WordSynonyms, ToeSegmentation2: ratios KAD1 / KAD2", "(furthest)")):
+        ds_list = [d for d in ds_list if d in r1.index]
+        if not ds_list:
+            continue
         a = ", ".join(f"{d} {fmt(r1[d])}" for d in ds_list)
         b = ", ".join(f"{d} {fmt(r2[d])}" for d in ds_list)
         add("6.1", claim, f"{a} / {b}")
-    for m, v in (("MSM", 1), ("ERP", 1), ("TWE", 2), ("LCSS", 0), ("EDR", 0)):
+    for m, v in (("MSM", 1), ("ERP", 1), ("LCSS", 0), ("EDR", 0)):
         add("6.1", f"slope of {m} equals {v} in every dataset: max |slope - {v}|", f"{(s[m] - v).abs().max():.2g}")
