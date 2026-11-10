@@ -31,7 +31,6 @@ ZN = _SOURCES[SOURCE]["znorm"]
 RAW = _SOURCES[SOURCE]["raw"]                      # None when the source has no raw runs
 OUT = RUNS / ("paper" if SOURCE == "turing" else f"paper_{SOURCE}")
 B_VARIANTS = RUNS / "B_variants_znorm"             # tier B: <tag>/<dataset>.csv
-A_LONG = RUNS / "A_long_znorm" / "test_spike_mag6"  # tier A-long (supplementary)
 SHAPES = ROOT / "data" / "shapes_ucr128.json"
 NORMCHK = ROOT / "data" / "normalisation_ucr128.csv"
 SAMPLING_CMP = RUNS / "supplement_inputs"          # test vs pooled sampling (optional; not part of the tiers)

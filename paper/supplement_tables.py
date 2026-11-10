@@ -197,7 +197,7 @@ def t_datasets(sc):
                      str(s["length"]), str(int(meta.loc[ds, "n_classes"])), str(int(leff[ds])),
                      "yes" if bool(norm[ds]) else "no", str(int(meta.loc[ds, "draws"]))])
     write("S_datasets.tex", longtable(
-        r"The $50$ UCR datasets \citep{Dau2019} (series length $m \le 1000$; adjusted versions for the variable-length and "
+        r"The $50$ UCR datasets \citep{Dau2019} (all univariate datasets of the 2018 archive; adjusted versions for the variable-length and "
         r"missing-value datasets). Train, Test: number of series in each split; $m$: series length; "
         r"Classes: number of classes; $L$: window of \texttt{KAD$_1$} and \texttt{KAD$_2$} in the $L=7$ setting "
         r"(capped at $\lfloor m/4\rfloor$); z-norm.: series distributed already z-normalised (every series with "

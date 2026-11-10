@@ -48,7 +48,6 @@ git add runs/A_fallbacks.json && git commit -m "tier A fallbacks (SAP 8)" && git
 | B scope | `python -m experiments.engine.project --pilot configs/S2_pilot.yaml --config configs/B_variants_znorm.yaml --b-scope runs/B_scope.json --cap-days 7` | commit `runs/B_scope.json` **before** launching B |
 | B | `scripts/launch.sh configs/B_variants_znorm.yaml` | checks |
 | C | `scripts/launch.sh configs/C_raw.yaml` | checks |
-| A-long (optional) | `scripts/launch.sh configs/A_long_znorm.yaml` | only if budget remains; reported separately |
 | D raw | `scripts/launch.sh scenarios-raw` | |
 
 While a tier runs: `scripts/status.sh configs/<tier>.yaml`. Without tmux (turing), `launch.sh` starts a detached background
