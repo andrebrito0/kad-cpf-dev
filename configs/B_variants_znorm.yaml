@@ -4,7 +4,7 @@
 name: B_variants_znorm
 norm: znorm
 datasets: data/datasets_ucr128.txt
-exclude_file: runs/B_scope.json
+# exclude_file: runs/B_scope.json   # removed 2026-11-28, SAP amendment: all 128 datasets
 measures: default
 contaminations:
   - {regime: both, contam: spike, mag: 6}
