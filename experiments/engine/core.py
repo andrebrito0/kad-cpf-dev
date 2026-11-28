@@ -323,8 +323,16 @@ def result_csv(cfg, tag, dataset):
 def _save(path, **arrays):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name[:-4] + f".tmp{os.getpid()}.npz")
-    np.savez(tmp, **arrays)
+    with open(tmp, "wb") as fh:
+        np.savez(fh, **arrays)
+        fh.flush()
+        os.fsync(fh.fileno())
     os.replace(tmp, path)
+    dfd = os.open(path.parent, os.O_RDONLY)
+    try:
+        os.fsync(dfd)
+    finally:
+        os.close(dfd)
 
 
 def _error(cfg, task, exc):
