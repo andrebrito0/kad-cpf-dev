@@ -135,3 +135,11 @@ was slow.
 | 2026-11-05 | A (first hour, tuning only) | StrawMed / StrawMean end handling: nearest-value padding -> shrinking window (MATLAB `movmedian` / `movmean` default) | the editor's pre-review defines the strawman with MATLAB's `movmedian`; with padding an outlier in the first or last L points is counted up to L + 1 times and can survive the median (Coffee replication: 94 % vs 100 % recovery) | the strawman is exactly the editor's; interior unchanged; strawman tuning in tier A redone, all other results unaffected |
 | 2026-11-10 | A (running; no result looked at) | **length cap lifted: tiers A-D cover all 128 datasets** (A-long merged into A; TWE stays dropped) | the editor's pre-review asks for the full archive; tier A runs at 38 workers (machine otherwise idle), so the 22 long datasets fit: full archive without TWE projected at ~24 days on 18 workers, i.e. about 11 days at 38 | scope = all 128 UCR datasets; tier B keeps its pre-registered B-scope rule; tier C covers every dataset not distributed z-normalised |
 | | | | | |
+
+## Amendment: tier B scope and machine (2026-11-28)
+Tier B scope extended to all 128 UCR datasets (matching tier A); the pilot-cost exclusion
+rule is not applied. Tier B runs on taylor (A tuning cache copied from turing, same commit);
+run times are not compared across tiers. Decided before any tier B results existed.
+Incident: unplanned host reboots on turing (8 Nov 08:52, 09:21) left 4 tier A eval blocks
+(NonInvasiveFetalECGThorax2/ERP, r1, b34-37) empty or truncated; detected at reduce time and
+recomputed on 28 Nov with identical parameters and seeds. Engine fixed (e7cb5b1: fsync before rename).
