@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"
 type: software
-version: 1.0.0
+version: 2.0.0
 # date-released: to be filled in at release
 authors:
   - family-names: "M. Brito"
@@ -19,9 +19,10 @@ authors:
     given-names: Regina
     affiliation: "NOVA School of Science and Technology (NOVA FCT) and NOVA Math, Lisbon, Portugal; CREEM, University of St Andrews, UK"
 license: MIT
-# identifiers:                          # to be added when the Zenodo record exists
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25085672"
+    description: "Results deposit (Zenodo): the tier outputs that rebuild every table and figure"
 preferred-citation:
   type: article
   title: "A Convolutional Framework for Outlier-Resistant Time Series Distance Measures"
