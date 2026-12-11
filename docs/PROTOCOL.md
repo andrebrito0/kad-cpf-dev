@@ -1,9 +1,11 @@
 # Analysis protocol (final, as run)
 
-This document is the protocol of the revised experiments as they were actually run, in one place. It consolidates the original
-statistical analysis plan (SAP, 2026-10-14, for the first submission), its amendment 01 (2026-11-04, written before any of the
-revised experiments ran; [`SAP_AMENDMENT_01.md`](SAP_AMENDMENT_01.md)) and the changes made during the runs. **Section 10 lists
-every change with its date and reason. Each was decided before the results it affects were examined.** Where this document and
+This document is the protocol of the revised experiments as they were actually run, in one place. It consolidates the
+statistical analysis plan of the first submission ([`SAP.md`](SAP.md), 2026-10-14: a description of that analysis, written after
+the work had started, with its own list of post-hoc choices), amendment 01 for the revision (2026-11-04, written before any of
+the revised experiments ran; [`SAP_AMENDMENT_01.md`](SAP_AMENDMENT_01.md)) and the changes made during the revised runs.
+**Section 10 lists every change with its date and reason. Every change made for the revision was decided before the results it
+affects were examined.** Where this document and
 the dated records disagree, the dated records describe what was decided when.
 
 ## 1. Question
@@ -88,7 +90,7 @@ server, tier B on a second one with A's tuning cache copied at the same commit. 
 
 | date | stage | decision | reason | before which results |
 |---|---|---|---|---|
-| 2026-10-14 | first submission | original SAP: 50 size-capped UCR datasets, 13 measures (incl. TWE), z-normalised, raw as a supplement | | before the first submission's runs |
+| 2026-10-14 | first submission | SAP ([`SAP.md`](SAP.md)): 50 size-capped UCR datasets, test-split spike contamination only, z-normalised, raw as a supplement; 13 measures reported (incl. TWE) | describes the first submission's analysis; written after that work had started, its post-hoc choices listed in its section 5 | after the first submission's runs (post hoc) |
 | 2026-11-04 | revision, before any run | amendment 01: all 128 datasets from the official archive; StrawMed / StrawMean added; three more contamination configurations (tier B); raw series as a sensitivity analysis (tier C); budget rule and gates | the editor's pre-review (full archive, the smoothing strawman) | before any revised run |
 | 2026-11-05 | before tier A | TWE dropped; length cap m <= 1000 introduced | timing pilot: TWE about 71 % of the cost, tier A projected at 83 days | before any tier A result |
 | 2026-11-05 | tier A, first hour (tuning only) | strawman end handling: nearest-value padding replaced by a shrinking window (MATLAB default) | match the editor's definition exactly | strawman tuning redone; no other result affected |
