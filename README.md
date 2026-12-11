@@ -5,8 +5,9 @@ Code, results and paper outputs for **"A Convolutional Framework for Outlier-Res
 
 > **Revised version.** Results of the revised manuscript: all 128 UCR datasets (official 2018 archive), 14 distance measures
 > (four versions of KAD, eight baselines and two smoothing "strawman" baselines), four contamination configurations and
-> both z-normalised and raw series. The protocol, written before any result was looked at, is in
-> [`docs/SAP_AMENDMENT_01.md`](docs/SAP_AMENDMENT_01.md), with every change of plan in its deviations log (section 9).
+> both z-normalised and raw series. Protocol as run: [`docs/PROTOCOL.md`](docs/PROTOCOL.md), with the dated history of every
+> change (all decided before the results they affect were examined); original amendment and deviations log:
+> [`docs/SAP_AMENDMENT_01.md`](docs/SAP_AMENDMENT_01.md).
 > The first submission's code and results (50 datasets) are at the tag `v1.0.0-paper`.
 
 ## 1. What this is
