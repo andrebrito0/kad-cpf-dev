@@ -14,15 +14,13 @@ def table(sc, n, pre):
     order = sc.slope.median().sort_values().index
     rows = []
     for m in order:
-        th = f"${THEORY[m]:.2f}$" if m in ("KAD1-L7", "KAD2-L7") else ("$1$" if m in THEORY else "--")
-        rows.append([SCEN[m], med_iqr(sc.slope[m]), th, *(med_iqr(sc.rel[a][m]) for a in (4, 8, 16))])
+        rows.append([SCEN[m], med_iqr(sc.slope[m]), *(med_iqr(sc.rel[a][m]) for a in (4, 8, 16))])
     t3 = render("table*", rf"Single-outlier growth on ${n}$ UCR datasets ({pre} series, pairs drawn from the test split): "
-                r"asymptotic slope of $\Delta\mathcal{D}$ against $M$ (estimated over $M \geq 8$) with its theoretical value from "
-                r"Proposition~\ref{prop:resistance} (given for the $L=7$ setting only), and relative distance inflation "
+                r"asymptotic slope of $\Delta\mathcal{D}$ against $M$ (estimated over $M \geq 8$), and relative distance inflation "
                 r"$\Delta\mathcal{D}/\mathcal{D}(\mathbf{x},\mathbf{y})$ at outlier magnitude $M=4$, $8$, $16$ standard deviations. "
                 r"Median [IQR] across datasets of the per-dataset median over $40$ pairs. Lower is more resistant.",
-                "tab:scenario-single-ratio", "lrrrrr",
-                ["Measure", "Slope", "Theory", "$M=4$", "$M=8$", "$M=16$"], rows)
+                "tab:scenario-single-ratio", "lrrrr",
+                ["Measure", "Slope", "$M=4$", "$M=8$", "$M=16$"], rows)
     return tight(t3, r"\footnotesize", "3pt")
 
 
