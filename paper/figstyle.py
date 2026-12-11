@@ -35,7 +35,9 @@ KAD = ["KAD1-L7", "KAD1", "KAD2-L7", "KAD2"]
 BAND = ("KAD1-L7", "KAD2-L7")
 WIDTH = 6.9
 
-plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"], "mathtext.fontset": "stix",
+# Lettering in Helvetica or Arial (journal guidelines); Liberation Sans and DejaVu Sans are metric-compatible fallbacks.
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
+                     "mathtext.fontset": "stixsans",
                      "font.size": 7, "axes.titlesize": 8, "axes.labelsize": 7.5, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
                      "legend.fontsize": 6.5, "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                      "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})

@@ -103,10 +103,9 @@ def add_legend(fig, n_rows, ncol_rows=None, bbox=(0.5, -0.005)):
             t.set_fontweight("bold")
 
 
-# Figure height (inches). At the journal's text width the figure (9.2 in wide) is scaled by 0.56, so 11.4 in fills
-# about 0.84 of the text height, leaving room for the caption; the panels are about 2.3 times taller than with the
-# first version's 6.4 in (the editor asked for a taller aspect ratio).
-HEIGHT = 11.4
+# Figure height (inches). The first version used 6.4; the editor asked for a taller aspect ratio, and 9.0 makes the
+# panels about 1.6 times taller (at the journal's text width the 9.2 in wide figure is scaled by 0.56).
+HEIGHT = 9.0
 
 GRID_ROWS = ["Single outlier\n(magnitude $M$)", "Multiple outliers\n(fraction $\\varepsilon$)", "NN preservation\n(fraction $\\varepsilon$)"]
 

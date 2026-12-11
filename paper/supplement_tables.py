@@ -26,6 +26,7 @@ from pathlib import Path
 from config import ROOT
 from experiments.benchmark import analyse
 from paper import paths as P
+from paper import figstyle  # noqa: F401  (fonts of the figures: Helvetica or Arial)
 from paper import section6_stats as S
 from paper.section6_stats import SCEN, NN, med_iqr
 
