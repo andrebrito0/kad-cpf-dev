@@ -24,7 +24,7 @@ import numpy as np
 
 from config import DATA_DIR, ROOT
 
-# The 14 measures of the turing runs (SAP amendment 01, sections 4 and 9).
+# The 14 measures of the experiments (SAP amendment 01, sections 4 and 9).
 # TWE dropped before tier A on cost (SAP amendment 01, section 9)
 DEFAULT_MEASURES = ["ED", "Manhattan", "DTW", "cDTW-L", "MSM", "ERP", "LCSS", "EDR",
                     "KAD1", "KAD2", "StrawMed", "StrawMean", "KAD1-L7", "KAD2-L7"]

@@ -159,7 +159,7 @@ class Scenarios:
     def _long(df, **extra):
         out = df.copy()
         out.index.name, out.columns.name = "dataset", "measure"
-        out = out.stack(dropna=False).rename("value").reset_index()
+        out = out.stack(future_stack=True).rename("value").reset_index()
         for k, v in extra.items():
             out.insert(0, k, v)
         return out
@@ -175,7 +175,7 @@ class Scenarios:
         cat([self._long(t, filter=k) for k, t in self.auc.items()]).to_csv(out / "auc.csv", index=False)
         pd.DataFrame({m: th for m, th in self.theory.items()}).rename_axis("dataset").reset_index() \
             .to_csv(out / "theory.csv", index=False)
-        cat([t.stack(dropna=False).rename("value").rename_axis(["dataset", "bin"]).reset_index().assign(measure=m)
+        cat([t.stack(future_stack=True).rename("value").rename_axis(["dataset", "bin"]).reset_index().assign(measure=m)
              for m, t in self.inf_bins.items()]).to_csv(out / "inf_bins.csv", index=False)
 
     def _load_compact(self, d):

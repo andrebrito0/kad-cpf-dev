@@ -1,9 +1,12 @@
 """Where the paper scripts read results and write outputs (SAP amendment 01).
 
-Source: environment variable KAD_PAPER_SOURCE
-  turing (default)  the tier outputs in runs/: A (1-NN, z-norm), C (1-NN, raw), D (scenarios, z-norm and raw)
-  S0                the gate run runs/S0 (4 datasets, z-norm only), to test the scripts before the tiers are done
-Outputs go to runs/paper (runs/paper_S0 for the S0 source).
+Environment variables (all optional):
+  KAD_RUNS          folder with the tier outputs (default: runs/ in the repository). Point it at the unpacked results
+                    deposit to rebuild every table and figure without running the experiments.
+  KAD_PAPER_SOURCE  tiers (default): tiers A (1-NN, z-norm), B (contamination variants), C (1-NN, raw), D (scenarios, z-norm and raw)
+                    S0: the gate run S0 (4 datasets, z-norm only), to test the scripts before the tiers are done
+                    ("turing" is accepted as an old name of "tiers")
+  KAD_PAPER_OUT     output folder (default: <KAD_RUNS>/paper, or <KAD_RUNS>/paper_S0 for the S0 source)
 """
 from __future__ import annotations
 
@@ -11,11 +14,14 @@ import os
 
 from config import ROOT
 
-RUNS = ROOT / "runs"
-SOURCE = os.environ.get("KAD_PAPER_SOURCE", "turing")
+from pathlib import Path
+
+RUNS = Path(os.environ.get("KAD_RUNS", ROOT / "runs")).expanduser().resolve()
+_src = os.environ.get("KAD_PAPER_SOURCE", "tiers")
+SOURCE = "tiers" if _src == "turing" else _src
 
 _SOURCES = {
-    "turing": {
+    "tiers": {
         "znorm": dict(scen=RUNS / "D_scenarios_znorm", bench=RUNS / "A_main_znorm" / "test_spike_mag6", norm="znorm"),
         "raw": dict(scen=RUNS / "D_scenarios_raw", bench=RUNS / "C_raw" / "test_spike_mag6_raw", norm="raw"),
     },
@@ -29,7 +35,7 @@ if SOURCE not in _SOURCES:
 
 ZN = _SOURCES[SOURCE]["znorm"]
 RAW = _SOURCES[SOURCE]["raw"]                      # None when the source has no raw runs
-OUT = RUNS / ("paper" if SOURCE == "turing" else f"paper_{SOURCE}")
+OUT = Path(os.environ.get("KAD_PAPER_OUT", RUNS / ("paper" if SOURCE == "tiers" else f"paper_{SOURCE}"))).expanduser().resolve()
 B_VARIANTS = RUNS / "B_variants_znorm"             # tier B: <tag>/<dataset>.csv
 SHAPES = ROOT / "data" / "shapes_ucr128.json"
 NORMCHK = ROOT / "data" / "normalisation_ucr128.csv"

@@ -1,4 +1,4 @@
-# Python 3.12.12 (environment that produced the results)
+# Python 3.12 (the experiments ran on 3.12.3; see docs/PROVENANCE.md). Direct dependencies, pinned.
 aeon==1.1.0
 numba==0.61.2
 numpy==1.26.4

@@ -1,4 +1,4 @@
-# Gate 2 (SAP amendment 01, section 7): rerun four scope50 datasets on turing and compare with the shipped results
+# Gate 2 (SAP amendment 01, section 7): rerun four scope50 datasets and compare with the shipped results
 # (tests/test_reproduction.py reads this run). work_target is deliberately tiny so every matrix is split into many
 # blocks: the gate also checks the chunking on real data. Own runs folder, never mixed with the tiers.
 name: S0_gate

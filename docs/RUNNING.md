@@ -1,28 +1,28 @@
-# Running the scope128 experiments on turing
+# Running the experiments on a server
 
-Protocol: [`docs/SAP_AMENDMENT_01.md`](docs/SAP_AMENDMENT_01.md). Limit: **20 cores per user**; every script enforces it
-(`KAD_MAX_CORES`, default 20) and runs one tier at a time, under `nice -n 10`.
+Protocol: [`SAP_AMENDMENT_01.md`](SAP_AMENDMENT_01.md). The scripts were written for a shared Linux server with a per-user core
+limit: every script enforces it (`KAD_MAX_CORES`, default 20; set it to what you may use) and runs one tier at a time, under
+`nice -n 10`. The results were produced on two such servers (see [`PROVENANCE.md`](PROVENANCE.md)).
 
 ## 0. Once
 
-On your Mac, download `UCRArchive_2018.zip` from <https://www.cs.ucr.edu/~eamonn/time_series_data_2018/> (the password is on
+On your own computer, download `UCRArchive_2018.zip` from <https://www.cs.ucr.edu/~eamonn/time_series_data_2018/> (the password is on
 that page), then:
 
 ```bash
-rsync -avz --progress ~/Downloads/UCRArchive_2018.zip turing:~/
+rsync -avz --progress ~/Downloads/UCRArchive_2018.zip <server>:~/
 ```
 
-On turing:
+On the server:
 
 ```bash
-git clone git@github.com:andrebrito0/kad-cpf-dev.git ~/kad-cpf-dev     # or the https URL
-cd ~/kad-cpf-dev
-scripts/setup_turing.sh ~/UCRArchive_2018.zip     # venv, unzip (asks the password), data checks, gate 1
-git add data/datasets_ucr128*.txt data/shapes_ucr128.json data/normalisation_ucr128.csv
-git commit -m "scope128 dataset lists from the official archive" && git push
+git clone <this repository's URL> ~/kad-cpf
+cd ~/kad-cpf
+scripts/setup_server.sh ~/UCRArchive_2018.zip     # venv, unzip (asks the password), data checks, gate 1
 ```
 
-`data/prepare_ucr.py` must end with `OK` (128 datasets, adjusted versions clean). Anything else is a deviation to log.
+`data/prepare_ucr.py` must end with `OK` (128 datasets, adjusted versions clean), and the dataset files it writes must be identical
+to the committed ones (`git status` clean).
 
 ## 1. Gates and pilot
 
@@ -45,12 +45,11 @@ git add runs/A_fallbacks.json && git commit -m "tier A fallbacks (SAP 8)" && git
 |---|---|---|
 | A | `scripts/launch.sh configs/A_main_znorm.yaml` | `python -m experiments.engine.checks configs/A_main_znorm.yaml` |
 | D | `scripts/launch.sh scenarios-znorm` | |
-| B scope | `python -m experiments.engine.project --pilot configs/S2_pilot.yaml --config configs/B_variants_znorm.yaml --b-scope runs/B_scope.json --cap-days 7` | commit `runs/B_scope.json` **before** launching B |
 | B | `scripts/launch.sh configs/B_variants_znorm.yaml` | checks |
 | C | `scripts/launch.sh configs/C_raw.yaml` | checks |
 | D raw | `scripts/launch.sh scenarios-raw` | |
 
-While a tier runs: `scripts/status.sh configs/<tier>.yaml`. Without tmux (turing), `launch.sh` starts a detached background
+While a tier runs: `scripts/status.sh configs/<tier>.yaml`. Without tmux, `launch.sh` starts a detached background
 process instead: follow it with `tail -f logs/<latest>.log`, stop it with `kill -- -$(cat logs/kad_<tier>.pid)`.
 With tmux: `tmux attach -t kad_<tier>`, then `Ctrl+C`.
 Relaunching the same command resumes (finished tasks, tuning results and CSVs are kept).
@@ -65,11 +64,14 @@ runs/D_scenarios_*/agg/                         scenario aggregates
 runs/*/_work/                                   per-task files (large; never copied back)
 ```
 
-Bring results to the Mac (run there):
+Copy the results to another computer (run there), then build the paper outputs with `python -m paper.make_all`:
 
 ```bash
-rsync -avz --exclude '_work' --exclude '_errors' turing:~/kad-cpf-dev/runs/ ~/PhD/2026/tsd_python_implementation/kad-cpf-dev/runs/
+rsync -avz --exclude '_work' --exclude '_errors' <server>:~/kad-cpf/runs/ ~/kad-cpf/runs/
 ```
+
+A tier may run on a second server if the tuning cache `runs/tuning/` is copied to it first and both run the same commit
+(tier B did; see `PROVENANCE.md`). Copy the tier's output folder back before building the paper outputs.
 
 ## 4. If something fails
 

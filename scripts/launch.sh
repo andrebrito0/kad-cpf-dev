@@ -47,7 +47,7 @@ if command -v tmux >/dev/null 2>&1; then
   echo "  watch    : tmux attach -t $NAME   (leave with Ctrl+B, then D)"
   echo "  stop     : tmux attach -t $NAME, then Ctrl+C"
 else
-  # no tmux (e.g. turing): detached process group that survives logout
+  # no tmux: detached process group that survives logout
   SETSID=$(command -v setsid || true)
   $SETSID nohup bash -c "$ENV; source .venv/bin/activate; exec nice -n 10 $CMD" > "$LOG" 2>&1 < /dev/null &
   PID=$!

@@ -1,5 +1,5 @@
 """Gate 2 (data part): the official UCR 2018 archive is in place and the adjusted datasets are clean.
-Run on turing after unzipping the archive and `python -m data.prepare_ucr`:  pytest -m data"""
+Run after unzipping the archive and `python -m data.prepare_ucr`:  pytest -m data"""
 import json
 
 import numpy as np

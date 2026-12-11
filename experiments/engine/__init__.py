@@ -1,4 +1,4 @@
-"""Task engine for the turing runs (SAP amendment 01).
+"""Task engine of the experiments (SAP amendment 01).
 
 Same protocol and numbers as experiments/benchmark/benchmark.py, with three changes in how the work is scheduled:
   * the LOOCV and train-vs-test distance matrices are split into row blocks, so one large dataset uses every core;

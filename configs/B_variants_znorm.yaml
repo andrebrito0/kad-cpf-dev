@@ -1,6 +1,6 @@
-# Tier B (SAP amendment 01, sections 5 and 8): the three other contamination configurations, z-normalised, evaluation
-# only (tuning comes from tier A's cache), 3 seeds, on the B scope fixed before the run by
-#   python -m experiments.engine.project --pilot configs/S2_pilot.yaml --config configs/B_variants_znorm.yaml --b-scope runs/B_scope.json --cap-days 7
+# Tier B (SAP amendment 01, sections 5 and 8, amendment of 2026-11-28): the three other contamination configurations,
+# z-normalised, evaluation only (tuning comes from tier A's cache), 3 seeds, on all 128 datasets.
+# The pilot-cost exclusion rule of section 8 was lifted on 2026-11-28, before any tier B result existed.
 name: B_variants_znorm
 norm: znorm
 datasets: data/datasets_ucr128.txt

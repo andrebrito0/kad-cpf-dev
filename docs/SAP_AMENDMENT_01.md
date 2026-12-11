@@ -134,12 +134,14 @@ was slow.
 | 2026-11-05 | before A | **TWE dropped; tiers A-D limited to m <= 1000** (longer datasets -> tier A-long) | timing pilot S2 projected tier A at 30,579 CPU-h = 83 days on 18 workers; after every section-8 fallback still 57 days (cap 14). TWE alone is ~71 % of the cost (about 10x slower per unit than the other elastic measures; without TWE: 24 days); m <= 1000 alone: 37 days; both: 10.5 days. Decided on cost only, before any tier-A result | one elastic baseline fewer (MSM, ERP, LCSS, EDR, DTW, cDTW-L remain); scope = UCR datasets with m <= 1000; the cap matches the 1000-point default of the original benchmark |
 | 2026-11-05 | A (first hour, tuning only) | StrawMed / StrawMean end handling: nearest-value padding -> shrinking window (MATLAB `movmedian` / `movmean` default) | the editor's pre-review defines the strawman with MATLAB's `movmedian`; with padding an outlier in the first or last L points is counted up to L + 1 times and can survive the median (Coffee replication: 94 % vs 100 % recovery) | the strawman is exactly the editor's; interior unchanged; strawman tuning in tier A redone, all other results unaffected |
 | 2026-11-10 | A (running; no result looked at) | **length cap lifted: tiers A-D cover all 128 datasets** (A-long merged into A; TWE stays dropped) | the editor's pre-review asks for the full archive; tier A runs at 38 workers (machine otherwise idle), so the 22 long datasets fit: full archive without TWE projected at ~24 days on 18 workers, i.e. about 11 days at 38 | scope = all 128 UCR datasets; tier B keeps its pre-registered B-scope rule; tier C covers every dataset not distributed z-normalised |
-| | | | | |
+| 2026-11-08 | A (running) | **two unplanned reboots of turing** (08:52, 09:21) left 4 tier A evaluation blocks (NonInvasiveFetalECGThorax2 / ERP, r1, b34-37) empty or truncated | host reboots, not the engine; detected at reduce time | the 4 blocks recomputed on 28 Nov with identical parameters and seeds; engine made crash-safe (`fsync` before rename, commit e7cb5b1); no other result affected |
+| 2026-11-28 | B (before any B result) | **tier B on all 128 datasets; run on a second server** | the pilot-cost exclusion rule was set for a 7-day cap on one machine; a second server became available | B scope = all 128 datasets, as A; tuning cache copied from A at the same commit; run times not compared across machines |
 
 ## Amendment: tier B scope and machine (2026-11-28)
 Tier B scope extended to all 128 UCR datasets (matching tier A); the pilot-cost exclusion
-rule is not applied. Tier B runs on taylor (A tuning cache copied from turing, same commit);
-run times are not compared across tiers. Decided before any tier B results existed.
+rule is not applied. Tier B runs on a second server (taylor), using A's tuning cache copied
+from turing at the same commit; tiers A, C and D stay on turing. Run times are not compared
+across machines. Decided before any tier B results existed.
 Incident: unplanned host reboots on turing (8 Nov 08:52, 09:21) left 4 tier A eval blocks
 (NonInvasiveFetalECGThorax2/ERP, r1, b34-37) empty or truncated; detected at reduce time and
 recomputed on 28 Nov with identical parameters and seeds. Engine fixed (e7cb5b1: fsync before rename).

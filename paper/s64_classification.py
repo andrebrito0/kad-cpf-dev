@@ -10,6 +10,8 @@ from paper.latex import render, tight
 from paper.section6_stats import SCEN, NN, EPS3, THEORY, med_iqr, ranks, friedman, paired, nz
 
 
+LAB = {"KAD1": "KAD1 tuned", "KAD2": "KAD2 tuned"}   # display names in section6_numbers.md
+
 def tables(nn, pre):
     acc0 = nn.acc[0.0]
     order = pd.Series({m: nn.drop[0.2][m].mean() for m in NN}).sort_values().index
@@ -79,7 +81,7 @@ def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
     add("6.4+", "KAD1 (L=7): mean drop (%) at 5/10/20 and best mean rank of the drop at every eps", ", ".join(fmt(100 * drop[e][r7].mean(), 1) for e in drop) + " | best=" + ", ".join(rk[e].idxmin() for e in rk))
     pw7 = {e: paired(drop[e], r7, False) for e in drop}
     for m in ("Manhattan", "LCSS", "EDR", "MSM", "DTW", "KAD1", "StrawMed", "StrawMean"):
-        add("6.4+", f"KAD1 (L=7) against {m}: drop at 5/10/20 (wins-ties-losses, p_Holm)", "; ".join(f"{int(pw7[e].loc[m, 'wins'])}-{int(pw7[e].loc[m, 'ties'])}-{int(pw7[e].loc[m, 'losses'])} (p={pw7[e].loc[m, 'p_holm']:.2g})" for e in drop))
+        add("6.4+", f"KAD1 (L=7) against {LAB.get(m, m)}: drop at 5/10/20 (wins-ties-losses, p_Holm)", "; ".join(f"{int(pw7[e].loc[m, 'wins'])}-{int(pw7[e].loc[m, 'ties'])}-{int(pw7[e].loc[m, 'losses'])} (p={pw7[e].loc[m, 'p_holm']:.2g})" for e in drop))
     pc7 = paired(acc0, r7, True)
     for m in ("Manhattan", "EDR", "LCSS", "KAD1", "StrawMed", "StrawMean"):
-        add("6.4+", f"clean accuracy: KAD1 (L=7) against {m} (wins-ties-losses, p_Holm)", f"{int(pc7.loc[m, 'wins'])}-{int(pc7.loc[m, 'ties'])}-{int(pc7.loc[m, 'losses'])} (p={pc7.loc[m, 'p_holm']:.2g})")
+        add("6.4+", f"clean accuracy: KAD1 (L=7) against {LAB.get(m, m)} (wins-ties-losses, p_Holm)", f"{int(pc7.loc[m, 'wins'])}-{int(pc7.loc[m, 'ties'])}-{int(pc7.loc[m, 'losses'])} (p={pc7.loc[m, 'p_holm']:.2g})")

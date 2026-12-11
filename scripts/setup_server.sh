@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# One-time setup on turing: Python environment, data checks, gate 1.
-#   scripts/setup_turing.sh                         # environment + tests
-#   scripts/setup_turing.sh ~/UCRArchive_2018.zip   # also unzip the archive into data/ (asks for its password)
+# One-time setup on a Linux server: Python environment, data checks, gate 1.
+#   scripts/setup_server.sh                         # environment + tests
+#   scripts/setup_server.sh ~/UCRArchive_2018.zip   # also unzip the archive into data/ (asks for its password)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -1,4 +1,4 @@
-"""Run one tier of the turing experiments from a YAML config.
+"""Run one tier of the experiments from a YAML config.
 
     python -m experiments.engine.run configs/A_main_znorm.yaml --n-jobs 20          # tune -> eval -> collect -> checks
     python -m experiments.engine.run configs/A_main_znorm.yaml --plan               # task counts and work, nothing run
@@ -11,7 +11,7 @@ Stages
   collect  one CSV per dataset in runs/<name>/<tag>/, same columns as experiments/benchmark/benchmark.py (+ tune_n,
            fallback, adjusted), so the analysis and paper scripts read them unchanged
 Everything resumes: finished tasks (their .npz files), tuning results and CSVs are skipped.
-Cores: n_jobs x threads must not exceed $KAD_MAX_CORES (default 20, the per-user limit on turing).
+Cores: n_jobs x threads must not exceed $KAD_MAX_CORES (default 20: the per-user core limit of the server the results were produced on).
 """
 from __future__ import annotations
 

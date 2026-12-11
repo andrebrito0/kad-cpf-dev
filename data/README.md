@@ -20,7 +20,7 @@ please cite the paper above); each dataset also has its own original source, lis
 
 ## Official archive (scope128, SAP amendment 01)
 
-For the turing runs the data come from the official `UCRArchive_2018.zip` (`.tsv` files), unzipped into `data/` so that
+For the experiments the data come from the official `UCRArchive_2018.zip` (`.tsv` files), unzipped into `data/` so that
 `data/UCRArchive_2018/<name>/<name>_TRAIN.tsv` exists. `data/ucr.py` reads it and uses the archive's adjusted version
 (`Missing_value_and_variable_length_datasets_adjusted/`) for every dataset that has one. When that layout is present,
 `experiments/benchmark/benchmark.py`, the engine and the scenarios read it; otherwise they fall back to aeon `.ts` files in
