@@ -67,7 +67,7 @@ print(kad_distance(x, y, L=0, p=1))             # L = 0: Manhattan distance
 There are three levels, from minutes to weeks of computing.
 
 **(a) Rebuild every table, figure and quoted number from the results (minutes, no UCR data needed).**
-Download and unpack the results deposit, [doi:10.5281/zenodo.25085672](https://doi.org/10.5281/zenodo.25085672) (Zenodo; it has the layout of `runs/`), then:
+Download and unpack the results deposit, [doi:10.5281/zenodo.25092442](https://doi.org/10.5281/zenodo.25092442) (Zenodo; it has the layout of `runs/`), then:
 
 ```bash
 KAD_RUNS=/path/to/kad-cpf-results python -m paper.make_all --skip-probes      # outputs in <deposit>/paper
