@@ -14,12 +14,11 @@ def table(sc, n, pre):
     order = sc.auc["joint"].median().sort_values(ascending=False).index
     rows = [[SCEN[m], *(med_iqr(sc.pres["joint"][e][m]) for e in EPS3), med_iqr(sc.auc["joint"][m])]
             for m in order]
-    t5 = render("table*", rf"Nearest-neighbour preservation on ${n}$ UCR datasets ({pre} series, triplets drawn from the test split): "
-                r"fraction of triplets whose clean ordering survives outlier injection into the closer series $\mathbf{y}$ at "
-                r"$\varepsilon=5\%$, $10\%$, $20\%$, and area under the preservation curve over $\varepsilon \in [0, 20\%]$. "
-                rf"Median [IQR] across datasets of the per-dataset rate over $40$ triplets (joint filter). Higher is better throughout.",
-                "tab:scenario-nn", "lrrrr",
-                ["Measure", r"$\varepsilon=5\%$", r"$\varepsilon=10\%$", r"$\varepsilon=20\%$", "AUC"], rows)
+    t5 = render("table*", r"Median values (IQR between square brackets) of the per-dataset mean preservation rate over $40$ triplets "
+                r"for outlier fraction $\varepsilon \in \{0.05, 0.10, 0.20\}$, and area under the preservation curve (AUC), "
+                rf"on ${n}$ UCR datasets ({pre} series).",
+                "tab:scenario-nn", "lcccc",
+                ["Measure", *[r"$\varepsilon=0.05$", r"$\varepsilon=0.10$", r"$\varepsilon=0.20$"], "AUC"], rows, group=(1, 3, "Outlier fraction"))
     return tight(t5, r"\small", "4pt")
 
 

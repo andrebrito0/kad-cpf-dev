@@ -20,9 +20,10 @@ def tables(nn, pre):
         cells = [nz(f"{100 * nn.drop[e][m].mean():.1f}") for e in (0.05, 0.1, 0.2)]
         rows.append([NN[m], f"{acc0[m].mean():.3f}", *cells])
     nds = len(nn.names)
-    t6 = render("table", rf"1-NN classification on ${nds}$ UCR datasets ({pre} series): mean clean test accuracy and mean relative "
-                rf"accuracy drop (\%) at $\varepsilon = 5\%$, $10\%$, $20\%$, over the ${len(NN)}$ measures. Lower drop is better.",
-                "tab:ucr-1nn", r"lrrrr", ["Measure", "Clean acc.", r"Drop, $5\%$", r"Drop, $10\%$", r"Drop, $20\%$"], rows)
+    t6 = render("table", r"Mean test accuracy and mean relative accuracy drop (\%) at $\varepsilon = 0.05$, $0.10$, $0.20$ "
+                rf"for 1-NN classification on {nds} UCR datasets ({pre} series).",
+                "tab:ucr-1nn", "lcccc", ["Measure", "Accuracy", *[r"$\varepsilon = 0.05$", r"$\varepsilon = 0.10$", r"$\varepsilon = 0.20$"]], rows,
+                group=(2, 3, "Outlier fraction"))
     # ---- Table 7: KAD1 (L = 7) against each other measure (replaces the rank / CD summary)
     ref = "KAD1-L7"
     pc = S.paired(acc0, ref, True)
@@ -37,13 +38,13 @@ def tables(nn, pre):
         if m == ref:
             continue
         rows.append([NN[m], cell(pc.loc[m]), *(cell(pdrop[e].loc[m]) for e in (0.05, 0.1, 0.2))])
-    t7 = render("table*", rf"\texttt{{KAD$_1$}} ($L=7$) compared with each of the other ${len(NN) - 1}$ measures in 1-NN classification on ${nds}$ UCR datasets ({pre} series). "
-                r"Each cell has the form $a$--$b$--$c$ ($p$). Here $a$ is the number of datasets on which \texttt{KAD$_1$} ($L=7$) is better than the measure in that row "
-                r"(higher clean accuracy, or smaller relative accuracy drop at the given $\varepsilon$), $b$ the number of datasets on which the two have exactly the same value, "
-                rf"and $c$ the number on which \texttt{{KAD$_1$}} ($L=7$) is worse, so that $a+b+c={nds}$. The value $p$ is the $p$-value of a two-sided Wilcoxon signed-rank test "
-                rf"on the ${nds}$ paired differences, with Holm's correction over the ${len(NN) - 1}$ rows of the column; the difference is significant at the $5\%$ level when $p < 0.05$. "
-                r"Datasets with equal values are not used by the test.",
-                "tab:ucr-kad1-tests", "lrrrr", ["Measure", "Clean acc.", r"Drop, $5\%$", r"Drop, $10\%$", r"Drop, $20\%$"], rows)
+    t7 = render("table*", rf"Wins ($a$), ties ($b$) and losses ($c$) of \texttt{{KAD$_1$}} ($L=7$) against each other measure in 1-NN "
+                rf"classification on ${nds}$ UCR datasets ({pre} series), for accuracy and for the relative accuracy drop at each $\varepsilon$. "
+                r"Each cell gives $a$--$b$--$c$ ($p$), the number of datasets on which \texttt{KAD$_1$} ($L=7$) is better (higher accuracy, "
+                r"or smaller drop), equal, or worse, and the Holm-adjusted $p$-value of a two-sided Wilcoxon signed-rank test over the "
+                rf"${len(NN) - 1}$ rows of the column.",
+                "tab:ucr-kad1-tests", "lcccc", ["Measure", "Accuracy", *[r"$\varepsilon = 0.05$", r"$\varepsilon = 0.10$", r"$\varepsilon = 0.20$"]], rows,
+                group=(2, 3, "Outlier fraction"))
     return t6, tight(t7, r"\footnotesize", "3pt")
 
 

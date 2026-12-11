@@ -15,13 +15,13 @@ def table(sc, n, pre):
     rows = []
     for m in order:
         rows.append([SCEN[m], med_iqr(sc.slope[m]), *(med_iqr(sc.rel[a][m]) for a in (4, 8, 16))])
-    t3 = render("table*", rf"Single-outlier growth on ${n}$ UCR datasets ({pre} series, pairs drawn from the test split): "
-                r"asymptotic slope of $\Delta\mathcal{D}$ against $M$ (estimated over $M \geq 8$), and relative distance inflation "
-                r"$\Delta\mathcal{D}/\mathcal{D}(\mathbf{x},\mathbf{y})$ at outlier magnitude $M=4$, $8$, $16$ standard deviations. "
-                r"Median [IQR] across datasets of the per-dataset median over $40$ pairs. Lower is more resistant.",
-                "tab:scenario-single-ratio", "lrrrr",
-                ["Measure", "Slope", "$M=4$", "$M=8$", "$M=16$"], rows)
-    return tight(t3, r"\footnotesize", "3pt")
+    t3 = render("table*", r"Median values (IQR in square brackets) for asymptotic slope of $\Delta\mathcal{D}$ against $M$ "
+                r"(estimated over $M \geq 8$), and relative distance inflation $\Delta\mathcal{D}/\mathcal{D}(\mathbf{x},\mathbf{y})$ "
+                r"at outlier magnitude $M=4$, $8$, $16$ standard deviations. Values computed over $40$ pairs drawn from the test split "
+                rf"across single-outlier growth on ${n}$ UCR datasets ({pre} series).",
+                "tab:scenario-single-ratio", "lcccc",
+                ["Measure", "Slope", "$M=4$", "$M=8$", "$M=16$"], rows, group=(2, 3, "Outlier magnitude"))
+    return tight(t3, r"\small", "4pt")
 
 
 def claims(add, sc, nn, fmt, p_fmt, k1, k2, acc_set):
