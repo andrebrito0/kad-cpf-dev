@@ -103,10 +103,16 @@ def add_legend(fig, n_rows, ncol_rows=None, bbox=(0.5, -0.005)):
             t.set_fontweight("bold")
 
 
+# Figure height (inches). At the journal's text width the figure (9.2 in wide) is scaled by 0.56, so 11.4 in fills
+# about 0.84 of the text height, leaving room for the caption; the panels are about 2.3 times taller than with the
+# first version's 6.4 in (the editor asked for a taller aspect ratio).
+HEIGHT = 11.4
+
 GRID_ROWS = ["Single outlier\n(magnitude $M$)", "Multiple outliers\n(fraction $\\varepsilon$)", "NN preservation\n(fraction $\\varepsilon$)"]
 
 
 def add_strips(fig, axes, h=0.032, w=0.038, pad=0.0):
+    h = h * 6.4 / fig.get_figheight()   # strip height fixed in inches (0.2 in), whatever the figure height
     """Facet-style grid labels: column headers in strips above the top row, row labels in strips right of the last column."""
     from matplotlib.patches import Rectangle
     for ax in axes.flat:  # theme_bw: closed panel border
@@ -130,7 +136,7 @@ def add_strips(fig, axes, h=0.032, w=0.038, pad=0.0):
 
 def main(out=OUT):
     data = load()
-    fig, axes = plt.subplots(3, NF, figsize=(WIDTH * NF / 3, 6.4), sharex="row", sharey=False, constrained_layout=False)
+    fig, axes = plt.subplots(3, NF, figsize=(WIDTH * NF / 3, HEIGHT), sharex="row", sharey=False, constrained_layout=False)
     for i in (1, 2):  # rows 2-3 keep a common y scale; row 1 has one scale per panel
         for j in range(1, NF):
             axes[i, j].sharey(axes[i, 0])
@@ -144,7 +150,10 @@ def main(out=OUT):
         axes[i, 0].set_ylabel(YLABS[i])
         axes[i, NF // 2].set_xlabel(XLABS[i])
     add_legend(fig, 6)
-    fig.subplots_adjust(left=0.085, right=0.955, top=0.935, bottom=0.2, hspace=0.34, wspace=0.17)
+    # margins and gaps fixed in inches (legend 1.28 in, strips 0.42 in, 0.44 in between rows), so the panels take the extra height
+    bottom, top = 1.28 / HEIGHT, 1 - 0.42 / HEIGHT
+    axis_h = (HEIGHT * (top - bottom) - 2 * 0.44) / 3
+    fig.subplots_adjust(left=0.085, right=0.955, top=top, bottom=bottom, hspace=0.44 / axis_h, wspace=0.17)
     add_strips(fig, axes)
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "outlier_scenarios_by_family_v3.pdf")
